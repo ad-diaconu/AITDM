@@ -21,7 +21,7 @@ flowchart TD
     F --> G["6 · Fetch results<br/>summarize_fl.py → summary, report"]
     G --> H{"7 · experiment-results-reviewer<br/>(before committing results)"}
     H -->|NOT SOUND| C
-    H -->|SOUND / WITH CAVEATS| I["8 · /push pr: results commit with<br/>Metrics / Code / Config, PR Fixes #n<br/>status in review"]
+    H -->|SOUND / WITH CAVEATS| I["8 · /push pr: results commit with<br/>Code / Config (+ Metrics, not for a demo), PR Fixes #n<br/>status in review"]
     I --> J["9 · Teammate reviews, merge<br/>issue closes · status done · sync"]
 ```
 
