@@ -48,7 +48,7 @@ Once per person: [Fep/01_environment_setup.md](../Fep/01_environment_setup.md) (
 the WISDM windows). Then on the login node:
 
 ```bash
-cd ~/AITDM_Project/AITDM && git pull          # or the aitdm-sync skill from your laptop
+cd ~/AITDM_Project/AITDM && git fetch && git switch <owner>/exp-tutorial-demo   # or aitdm-sync from your laptop
 bash Fep/submit.sh tutorial                   # dgxa100; if it is busy: bash Fep/submit.sh -p ucsx tutorial
 squeue --me                                   # PD = waiting, R = running
 tail -f ~/AITDM_Project/slurm/aitdm-tutorial-<id>.out
@@ -86,7 +86,9 @@ To look at it locally, copy `outputs/tutorial/` back (`scp -r`, or the aitdm-fet
 5. Fetch `outputs/tutorial/`, run `python experiments/tutorial.py`.
 6. *"run experiment-results-reviewer on E0, outputs in outputs/tutorial"*. Expect `SOUND WITH CAVEATS`: one fold, one
    seed, short budget, nothing can be claimed. That is the point: the reviewer says what a real run would need.
-7. Commit `outputs/tutorial/` (results.json, COMMIT, summary.txt; no `*.pt`) as a `results(tutorial)` commit with
-   `Code:` / `Config:` trailers, open the PR with `Fixes #<E0 issue>`, set E0 to `in review` and sync. It is the
-   worked example of the results step, not a result: a new demo run replaces it.
+7. Commit `outputs/tutorial/` (results.json, COMMIT, summary.txt, README.md; no `*.pt`) as a `results(tutorial)`
+   commit with `Code:` / `Config:` trailers and **no** `Metrics:` trailer (a demo has no headline number), open the PR
+   with `Fixes #<E0 issue>`, set E0 to `in review` and sync. It is the worked example of the results step, not a
+   result: a new demo run replaces it. Merge with a merge commit, not a squash, so the `Code:` hash and the `COMMIT`
+   files stay reachable from `main` (true for every results PR).
 8. After the merge, set E0 to `done` and sync.
