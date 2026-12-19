@@ -1,0 +1,22 @@
+
+Tutorial E0: FCN on WISDM, fold 0, seed 1; federated = S2 (user-Dirichlet 0.3), K = 5 clients
+macro-F1 unless noted; 'best ep/rnd' was chosen on the VALIDATION users, test is only reported
+
+method                best ep/rnd  val F1  test F1  test bAcc  worst client  LyingDown  Stairs  seconds  Stage 1 (15 runs)
+--------------------  -----------  ------  -------  ---------  ------------  ---------  ------  -------  -----------------
+centralised           2            0.465   0.527    0.570      -             0.000      0.000   3        0.539            
+FedAvg                9            0.477   0.538    0.576      0.426         0.000      0.000   18       0.533            
+FedBN (personalised)  9            0.453   0.565    0.600      0.507         0.000      0.103   18       0.538            
+FedBN (global BN)     9            0.467   0.540    0.578      0.419         0.000      0.000   18       0.528            
+
+fedavg per client (test macro-F1, test users): c0 0.65 (30)  c1 0.43 (2)  c2 0.83 (6)  c3 0.43 (2)  c4 0.50 (3)
+
+fedbn per client (test macro-F1, test users): c0 0.68 (30)  c1 0.51 (2)  c2 0.90 (6)  c3 0.51 (2)  c4 1.00 (3)
+
+fedavg validation macro-F1 per round: 0.46 0.42 0.42 0.46 0.46 0.45 0.46 0.45 0.48 0.44   (best round 9)
+fedbn validation macro-F1 per round: 0.34 0.41 0.42 0.40 0.43 0.43 0.45 0.44 0.45 0.44   (best round 9)
+
+One fold and one seed with a short budget: differences here are noise, not findings.
+Stage 1 column = mean of 5 folds x 3 seeds with the full budget (30 epochs / 40 rounds).
+Files: outputs/tutorial (committed as the E0 example; not a result)
+job time: 54 s (target < 180 s), commit c265274

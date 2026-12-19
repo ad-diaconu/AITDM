@@ -15,13 +15,23 @@
 #   bash Fep/submit.sh tutorial
 #   bash Fep/submit.sh -p ucsx tutorial          # if dgxa100 is busy (squeue -p dgxa100)
 #
-# outputs/tutorial/ is git-ignored and emptied at the start of every submission, so the demo
-# always trains for real. Needs data/wisdm/windows.npz (Fep/setup_fep.sh); the S2 K = 5
-# partitions are made here if missing. Not a result: one fold, one seed, a short budget.
+# Target: under 3 minutes of job time. outputs/tutorial/ is emptied at the start of every
+# submission, so the demo always trains for real; its results.json / COMMIT and summary.txt (the
+# table, with the job time) are committed as the E0 example. Needs data/wisdm/windows.npz
+# (Fep/setup_fep.sh); the S2 K = 5 partitions are made here if missing. Not a result: one fold,
+# one seed, a short budget.
 # ---------------------------------------------------------------------------
 source Fep/jobs/_job_common.sh tutorial "$@"
 OUT=outputs/tutorial
 rm -rf "$OUT"
+mkdir -p "$OUT"
+cat > "$OUT/README.md" <<'EOF'
+# E0 tutorial demo: not a result
+
+Written by Fep/jobs/tutorial.sbatch (docs/tutorial.md): FCN on WISDM, fold 0 and seed 1 only, centralised 5 epochs,
+FedAvg / FedBN on S2 K = 5 for 10 rounds. It shows the pipeline and the results step of the workflow.
+Do not cite these numbers or compare methods with them: real results are 5 folds x 3 seeds with the full budget.
+EOF
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 t0=$(date +%s)
 
@@ -41,5 +51,6 @@ for strategy in fedavg fedbn; do
 done
 
 echo ">>> 3/3 summary"
-"${PY[@]}" experiments/tutorial.py --out "$OUT"
-echo "=== done $(date), $(( $(date +%s) - t0 )) s"
+"${PY[@]}" experiments/tutorial.py --out "$OUT" | tee "$OUT/summary.txt"
+echo "job time: $(( $(date +%s) - t0 )) s (target < 180 s), commit ${AITDM_COMMIT:-unknown}" | tee -a "$OUT/summary.txt"
+echo "=== done $(date)"

@@ -21,7 +21,7 @@ flowchart TD
     F --> G["6 · Fetch results<br/>summarize_fl.py → summary, report"]
     G --> H{"7 · experiment-results-reviewer<br/>(before committing results)"}
     H -->|NOT SOUND| C
-    H -->|SOUND / WITH CAVEATS| I["8 · /push pr: results commit with<br/>Metrics / Code / Config, PR Fixes #n<br/>status in review"]
+    H -->|SOUND / WITH CAVEATS| I["8 · /push pr: results commit with<br/>Code / Config (+ Metrics, not for a demo), PR Fixes #n<br/>status in review"]
     I --> J["9 · Teammate reviews, merge<br/>issue closes · status done · sync"]
 ```
 
@@ -48,19 +48,20 @@ Once per person: [Fep/01_environment_setup.md](../Fep/01_environment_setup.md) (
 the WISDM windows). Then on the login node:
 
 ```bash
-cd ~/AITDM_Project/AITDM && git pull          # or the aitdm-sync skill from your laptop
+cd ~/AITDM_Project/AITDM && git fetch && git switch <owner>/exp-tutorial-demo   # or aitdm-sync from your laptop
 bash Fep/submit.sh tutorial                   # dgxa100; if it is busy: bash Fep/submit.sh -p ucsx tutorial
 squeue --me                                   # PD = waiting, R = running
 tail -f ~/AITDM_Project/slurm/aitdm-tutorial-<id>.out
 ```
 
-The job ([`Fep/jobs/tutorial.sbatch`](../Fep/jobs/tutorial.sbatch)) takes a few minutes of GPU time once it starts.
-It empties `outputs/tutorial/` (git-ignored), builds the S2 K = 5 partitions if they are missing, then runs:
+The job ([`Fep/jobs/tutorial.sbatch`](../Fep/jobs/tutorial.sbatch)) takes under 3 minutes once it starts.
+It empties `outputs/tutorial/`, builds the S2 K = 5 partitions if they are missing, then runs:
 
 1. `experiments/centralised.py --model fcn --fold 0 --seeds 1 --epochs 5`: the pooled-data reference.
 2. `experiments/run_seeds.py --split s2 --clients 5 --strategy fedavg|fedbn --folds 0 --seeds 1 --rounds 10`: one
    Flower simulation each, 5 clients as Ray actors on the same GPU.
-3. [`experiments/tutorial.py`](../experiments/tutorial.py): one table at the end of the log.
+3. [`experiments/tutorial.py`](../experiments/tutorial.py): one table at the end of the log, also saved with the
+   job time as `outputs/tutorial/summary.txt`.
 
 What to point at in the table:
 
@@ -85,5 +86,9 @@ To look at it locally, copy `outputs/tutorial/` back (`scp -r`, or the aitdm-fet
 5. Fetch `outputs/tutorial/`, run `python experiments/tutorial.py`.
 6. *"run experiment-results-reviewer on E0, outputs in outputs/tutorial"*. Expect `SOUND WITH CAVEATS`: one fold, one
    seed, short budget, nothing can be claimed. That is the point: the reviewer says what a real run would need.
-7. Results stay out of git (`outputs/tutorial/` is ignored), so there is no `results(...)` commit. Set E0 to `done`
-   (or reset it to `todo` for the next demo) and sync.
+7. Commit `outputs/tutorial/` (results.json, COMMIT, summary.txt, README.md; no `*.pt`) as a `results(tutorial)`
+   commit with `Code:` / `Config:` trailers and **no** `Metrics:` trailer (a demo has no headline number), open the PR
+   with `Fixes #<E0 issue>`, set E0 to `in review` and sync. It is the worked example of the results step, not a
+   result: a new demo run replaces it. Merge with a merge commit, not a squash, so the `Code:` hash and the `COMMIT`
+   files stay reachable from `main` (true for every results PR).
+8. After the merge, set E0 to `done` and sync.

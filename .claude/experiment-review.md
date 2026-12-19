@@ -18,7 +18,8 @@ Keep it short and true: when a fact here changes (a baseline, a metric, a known 
   `experiments/runs/*.txt`; cluster jobs `Fep/jobs/*.sbatch`.
 - Outputs: `outputs/wisdm/<model>/fold<f>/seed<s>/` (centralised), `outputs/wisdm_fl/<split>_K<K>[-<partition tag>]/
   <model>-<strategy>[-localbn][-<tag>]/fold<f>/seed<s>/` (federated), each with `results.json` (+ `COMMIT` for cluster
-  runs); summaries `outputs/wisdm/summary.json`, `outputs/wisdm_fl/summary_fl.json`.
+  runs); summaries `outputs/wisdm/summary.json`, `outputs/wisdm_fl/summary_fl.json`. `outputs/tutorial/` is the
+  E0 demo (1 fold, 1 seed, short budget): never a result, never cited or compared.
 
 ## Research questions (short)
 

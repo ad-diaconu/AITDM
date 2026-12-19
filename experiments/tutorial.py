@@ -84,7 +84,7 @@ def main() -> None:
 
     print("\nOne fold and one seed with a short budget: differences here are noise, not findings.")
     print("Stage 1 column = mean of 5 folds x 3 seeds with the full budget (30 epochs / 40 rounds).")
-    print(f"Files: {args.out} (git-ignored; delete it when done)")
+    print(f"Files: {args.out} (committed as the E0 example; not a result)")
 
 
 if __name__ == "__main__":
