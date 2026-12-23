@@ -1,0 +1,2595 @@
+{
+ "rule": "||mean over the window of (x, y, z)|| < 1.0 m/s^2 (data_splitting/flat_windows.py)",
+ "threshold": 1.0,
+ "n_windows": 27961,
+ "n_eval_windows": 14168,
+ "flat_windows": 5671,
+ "flat_eval_windows": 2871,
+ "per_class": {
+  "Walking": [
+   504,
+   12562
+  ],
+  "Jogging": [
+   113,
+   3610
+  ],
+  "Stairs": [
+   152,
+   541
+  ],
+  "Sitting": [
+   2641,
+   5843
+  ],
+  "Standing": [
+   605,
+   2615
+  ],
+  "LyingDown": [
+   1656,
+   2790
+  ]
+ },
+ "per_class_eval": {
+  "Walking": [
+   258,
+   12562
+  ],
+  "Jogging": [
+   60,
+   3610
+  ],
+  "Stairs": [
+   79,
+   541
+  ],
+  "Sitting": [
+   1332,
+   5843
+  ],
+  "Standing": [
+   310,
+   2615
+  ],
+  "LyingDown": [
+   832,
+   2790
+  ]
+ },
+ "threshold_check": {
+  "histogram_edges": [
+   0,
+   0.25,
+   0.5,
+   0.75,
+   1,
+   1.5,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   "inf"
+  ],
+  "histogram_counts": [
+   5440,
+   206,
+   24,
+   1,
+   0,
+   1,
+   5,
+   49,
+   69,
+   84,
+   236,
+   852,
+   1578,
+   11951,
+   7101,
+   334,
+   30
+  ],
+  "sweep": {
+   "0.5": {
+    "flat_windows": 5646,
+    "flat_eval_windows": 2859,
+    "per_class": {
+     "Walking": [
+      500,
+      12562
+     ],
+     "Jogging": [
+      113,
+      3610
+     ],
+     "Stairs": [
+      133,
+      541
+     ],
+     "Sitting": [
+      2640,
+      5843
+     ],
+     "Standing": [
+      604,
+      2615
+     ],
+     "LyingDown": [
+      1656,
+      2790
+     ]
+    },
+    "users_any_flat": 23,
+    "users_all_flat": 15,
+    "users_mixed": 8
+   },
+   "1.0": {
+    "flat_windows": 5671,
+    "flat_eval_windows": 2871,
+    "per_class": {
+     "Walking": [
+      504,
+      12562
+     ],
+     "Jogging": [
+      113,
+      3610
+     ],
+     "Stairs": [
+      152,
+      541
+     ],
+     "Sitting": [
+      2641,
+      5843
+     ],
+     "Standing": [
+      605,
+      2615
+     ],
+     "LyingDown": [
+      1656,
+      2790
+     ]
+    },
+    "users_any_flat": 23,
+    "users_all_flat": 19,
+    "users_mixed": 4
+   },
+   "2.0": {
+    "flat_windows": 5672,
+    "flat_eval_windows": 2872,
+    "per_class": {
+     "Walking": [
+      504,
+      12562
+     ],
+     "Jogging": [
+      113,
+      3610
+     ],
+     "Stairs": [
+      152,
+      541
+     ],
+     "Sitting": [
+      2641,
+      5843
+     ],
+     "Standing": [
+      606,
+      2615
+     ],
+     "LyingDown": [
+      1656,
+      2790
+     ]
+    },
+    "users_any_flat": 24,
+    "users_all_flat": 19,
+    "users_mixed": 5
+   },
+   "3.0": {
+    "flat_windows": 5677,
+    "flat_eval_windows": 2875,
+    "per_class": {
+     "Walking": [
+      507,
+      12562
+     ],
+     "Jogging": [
+      113,
+      3610
+     ],
+     "Stairs": [
+      154,
+      541
+     ],
+     "Sitting": [
+      2641,
+      5843
+     ],
+     "Standing": [
+      606,
+      2615
+     ],
+     "LyingDown": [
+      1656,
+      2790
+     ]
+    },
+    "users_any_flat": 26,
+    "users_all_flat": 19,
+    "users_mixed": 7
+   },
+   "5.0": {
+    "flat_windows": 5795,
+    "flat_eval_windows": 2937,
+    "per_class": {
+     "Walking": [
+      566,
+      12562
+     ],
+     "Jogging": [
+      160,
+      3610
+     ],
+     "Stairs": [
+      159,
+      541
+     ],
+     "Sitting": [
+      2641,
+      5843
+     ],
+     "Standing": [
+      612,
+      2615
+     ],
+     "LyingDown": [
+      1657,
+      2790
+     ]
+    },
+    "users_any_flat": 36,
+    "users_all_flat": 19,
+    "users_mixed": 17
+   },
+   "7.0": {
+    "flat_windows": 6115,
+    "flat_eval_windows": 3108,
+    "per_class": {
+     "Walking": [
+      601,
+      12562
+     ],
+     "Jogging": [
+      409,
+      3610
+     ],
+     "Stairs": [
+      173,
+      541
+     ],
+     "Sitting": [
+      2643,
+      5843
+     ],
+     "Standing": [
+      625,
+      2615
+     ],
+     "LyingDown": [
+      1664,
+      2790
+     ]
+    },
+    "users_any_flat": 60,
+    "users_all_flat": 21,
+    "users_mixed": 39
+   }
+  },
+  "agreement_with_mean_of_norm": {
+   "both_flat": 4946,
+   "only_mean_norm": 725,
+   "only_mean_of_norm": 0,
+   "neither": 22290
+  },
+  "near_threshold": {
+   "windows_0.5_to_2": 26,
+   "their_mean_of_norm": [
+    0.8100000023841858,
+    0.9900000095367432,
+    1.0399999618530273,
+    1.1100000143051147,
+    1.1399999856948853,
+    1.149999976158142,
+    1.6200000047683716,
+    1.649999976158142,
+    1.75,
+    1.75,
+    1.7699999809265137,
+    1.7999999523162842,
+    1.8700000047683716,
+    1.8799999952316284,
+    1.8799999952316284,
+    1.9299999475479126,
+    1.9700000286102295,
+    2.0199999809265137,
+    2.059999942779541,
+    2.3399999141693115,
+    2.369999885559082,
+    2.4000000953674316,
+    3.069999933242798,
+    3.0999999046325684,
+    3.200000047683716,
+    10.699999809265137
+   ]
+  }
+ },
+ "max_axis_std_median": {
+  "Walking": {
+   "flat": 1.5595344305038452,
+   "gravity": 4.355751037597656
+  },
+  "Jogging": {
+   "flat": 2.142690420150757,
+   "gravity": 8.603423118591309
+  },
+  "Stairs": {
+   "flat": 1.57631516456604,
+   "gravity": 3.555673599243164
+  },
+  "Sitting": {
+   "flat": 0.014940392225980759,
+   "gravity": 0.07842002063989639
+  },
+  "Standing": {
+   "flat": 0.0551755465567112,
+   "gravity": 0.2869110703468323
+  },
+  "LyingDown": {
+   "flat": 0.00348998187109828,
+   "gravity": 0.04279148951172829
+  }
+ },
+ "segments": {
+  "groups": 631,
+  "all_flat": 97,
+  "no_flat": 534,
+  "mixed": 0,
+  "windows_in_mixed_groups": 0,
+  "flat_windows_in_mixed_groups": 0
+ },
+ "sessions": {
+  "gap_minutes": 10.0,
+  "groups": 274,
+  "all_flat": 47,
+  "no_flat": 227,
+  "mixed": 0,
+  "windows_in_mixed_groups": 0,
+  "flat_windows_in_mixed_groups": 0
+ },
+ "users": {
+  "194": {
+   "windows": 345,
+   "flat": 138,
+   "per_class": {
+    "Walking": [
+     59,
+     120
+    ],
+    "Jogging": [
+     0,
+     37
+    ],
+    "Stairs": [
+     0,
+     80
+    ],
+    "Sitting": [
+     23,
+     24
+    ],
+    "Standing": [
+     56,
+     74
+    ],
+    "LyingDown": [
+     0,
+     10
+    ]
+   },
+   "first_day": "2013-06-04",
+   "last_day": "2013-07-25",
+   "category": "mixed",
+   "sessions": [
+    {
+     "session": 1,
+     "first_day": "2013-06-04",
+     "last_day": "2013-06-04",
+     "windows": 186,
+     "flat": 0,
+     "classes": [
+      "Jogging",
+      "LyingDown",
+      "Sitting",
+      "Stairs",
+      "Standing",
+      "Walking"
+     ]
+    },
+    {
+     "session": 2,
+     "first_day": "2013-06-20",
+     "last_day": "2013-06-20",
+     "windows": 23,
+     "flat": 23,
+     "classes": [
+      "Sitting"
+     ]
+    },
+    {
+     "session": 3,
+     "first_day": "2013-06-27",
+     "last_day": "2013-06-27",
+     "windows": 59,
+     "flat": 59,
+     "classes": [
+      "Walking"
+     ]
+    },
+    {
+     "session": 4,
+     "first_day": "2013-06-28",
+     "last_day": "2013-06-28",
+     "windows": 56,
+     "flat": 56,
+     "classes": [
+      "Standing"
+     ]
+    },
+    {
+     "session": 5,
+     "first_day": "2013-07-25",
+     "last_day": "2013-07-25",
+     "windows": 21,
+     "flat": 0,
+     "classes": [
+      "Stairs"
+     ]
+    }
+   ]
+  },
+  "1117": {
+   "windows": 252,
+   "flat": 252,
+   "per_class": {
+    "Walking": [
+     61,
+     61
+    ],
+    "Jogging": [
+     37,
+     37
+    ],
+    "Stairs": [
+     37,
+     37
+    ],
+    "Sitting": [
+     69,
+     69
+    ],
+    "Standing": [
+     23,
+     23
+    ],
+    "LyingDown": [
+     25,
+     25
+    ]
+   },
+   "first_day": "2013-06-04",
+   "last_day": "2013-06-27",
+   "category": "all-flat"
+  },
+  "1238": {
+   "windows": 574,
+   "flat": 314,
+   "per_class": {
+    "Walking": [
+     174,
+     337
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     37,
+     37
+    ],
+    "Sitting": [
+     29,
+     126
+    ],
+    "Standing": [
+     74,
+     74
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-06-04",
+   "last_day": "2013-08-19",
+   "category": "mixed",
+   "sessions": [
+    {
+     "session": 199,
+     "first_day": "2013-06-04",
+     "last_day": "2013-06-04",
+     "windows": 113,
+     "flat": 113,
+     "classes": [
+      "Sitting",
+      "Stairs",
+      "Standing",
+      "Walking"
+     ]
+    },
+    {
+     "session": 200,
+     "first_day": "2013-06-27",
+     "last_day": "2013-06-27",
+     "windows": 61,
+     "flat": 61,
+     "classes": [
+      "Walking"
+     ]
+    },
+    {
+     "session": 201,
+     "first_day": "2013-06-28",
+     "last_day": "2013-06-28",
+     "windows": 57,
+     "flat": 57,
+     "classes": [
+      "Standing"
+     ]
+    },
+    {
+     "session": 202,
+     "first_day": "2013-06-28",
+     "last_day": "2013-06-28",
+     "windows": 25,
+     "flat": 25,
+     "classes": [
+      "Sitting"
+     ]
+    },
+    {
+     "session": 203,
+     "first_day": "2013-06-28",
+     "last_day": "2013-06-28",
+     "windows": 58,
+     "flat": 58,
+     "classes": [
+      "Walking"
+     ]
+    },
+    {
+     "session": 204,
+     "first_day": "2013-07-31",
+     "last_day": "2013-07-31",
+     "windows": 72,
+     "flat": 0,
+     "classes": [
+      "Sitting"
+     ]
+    },
+    {
+     "session": 205,
+     "first_day": "2013-08-10",
+     "last_day": "2013-08-10",
+     "windows": 163,
+     "flat": 0,
+     "classes": [
+      "Walking"
+     ]
+    },
+    {
+     "session": 206,
+     "first_day": "2013-08-19",
+     "last_day": "2013-08-19",
+     "windows": 25,
+     "flat": 0,
+     "classes": [
+      "Sitting"
+     ]
+    }
+   ]
+  },
+  "1319": {
+   "windows": 276,
+   "flat": 176,
+   "per_class": {
+    "Walking": [
+     37,
+     137
+    ],
+    "Jogging": [
+     25,
+     25
+    ],
+    "Stairs": [
+     25,
+     25
+    ],
+    "Sitting": [
+     35,
+     35
+    ],
+    "Standing": [
+     25,
+     25
+    ],
+    "LyingDown": [
+     29,
+     29
+    ]
+   },
+   "first_day": "2013-01-19",
+   "last_day": "2013-06-29",
+   "category": "mixed",
+   "sessions": [
+    {
+     "session": 220,
+     "first_day": "2013-01-19",
+     "last_day": "2013-01-19",
+     "windows": 26,
+     "flat": 0,
+     "classes": [
+      "Walking"
+     ]
+    },
+    {
+     "session": 221,
+     "first_day": "2013-01-20",
+     "last_day": "2013-01-20",
+     "windows": 43,
+     "flat": 0,
+     "classes": [
+      "Walking"
+     ]
+    },
+    {
+     "session": 222,
+     "first_day": "2013-01-20",
+     "last_day": "2013-01-20",
+     "windows": 31,
+     "flat": 0,
+     "classes": [
+      "Walking"
+     ]
+    },
+    {
+     "session": 223,
+     "first_day": "2013-06-29",
+     "last_day": "2013-06-29",
+     "windows": 62,
+     "flat": 62,
+     "classes": [
+      "Standing",
+      "Walking"
+     ]
+    },
+    {
+     "session": 224,
+     "first_day": "2013-06-29",
+     "last_day": "2013-06-29",
+     "windows": 114,
+     "flat": 114,
+     "classes": [
+      "Jogging",
+      "LyingDown",
+      "Sitting",
+      "Stairs"
+     ]
+    }
+   ]
+  },
+  "1320": {
+   "windows": 205,
+   "flat": 205,
+   "per_class": {
+    "Walking": [
+     58,
+     58
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     25,
+     25
+    ],
+    "Sitting": [
+     72,
+     72
+    ],
+    "Standing": [
+     25,
+     25
+    ],
+    "LyingDown": [
+     25,
+     25
+    ]
+   },
+   "first_day": "2013-06-25",
+   "last_day": "2013-07-11",
+   "category": "all-flat"
+  },
+  "1501": {
+   "windows": 6,
+   "flat": 6,
+   "per_class": {
+    "Walking": [
+     0,
+     0
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     0,
+     0
+    ],
+    "Standing": [
+     6,
+     6
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-06-29",
+   "last_day": "2013-06-29",
+   "category": "all-flat"
+  },
+  "1603": {
+   "windows": 3676,
+   "flat": 3305,
+   "per_class": {
+    "Walking": [
+     33,
+     110
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     1,
+     12
+    ],
+    "Sitting": [
+     1753,
+     1929
+    ],
+    "Standing": [
+     41,
+     148
+    ],
+    "LyingDown": [
+     1477,
+     1477
+    ]
+   },
+   "first_day": "2013-06-04",
+   "last_day": "2013-09-13",
+   "category": "mixed",
+   "sessions": [
+    {
+     "session": 242,
+     "first_day": "2013-06-04",
+     "last_day": "2013-06-04",
+     "windows": 39,
+     "flat": 39,
+     "classes": [
+      "Sitting",
+      "Stairs",
+      "Standing"
+     ]
+    },
+    {
+     "session": 243,
+     "first_day": "2013-06-20",
+     "last_day": "2013-06-20",
+     "windows": 64,
+     "flat": 0,
+     "classes": [
+      "Stairs",
+      "Walking"
+     ]
+    },
+    {
+     "session": 244,
+     "first_day": "2013-06-20",
+     "last_day": "2013-06-20",
+     "windows": 23,
+     "flat": 0,
+     "classes": [
+      "Standing"
+     ]
+    },
+    {
+     "session": 245,
+     "first_day": "2013-06-20",
+     "last_day": "2013-06-20",
+     "windows": 39,
+     "flat": 0,
+     "classes": [
+      "Sitting",
+      "Walking"
+     ]
+    },
+    {
+     "session": 246,
+     "first_day": "2013-06-22",
+     "last_day": "2013-06-22",
+     "windows": 117,
+     "flat": 0,
+     "classes": [
+      "Sitting"
+     ]
+    },
+    {
+     "session": 247,
+     "first_day": "2013-06-22",
+     "last_day": "2013-06-22",
+     "windows": 48,
+     "flat": 0,
+     "classes": [
+      "Standing"
+     ]
+    },
+    {
+     "session": 248,
+     "first_day": "2013-06-26",
+     "last_day": "2013-06-26",
+     "windows": 33,
+     "flat": 33,
+     "classes": [
+      "Walking"
+     ]
+    },
+    {
+     "session": 249,
+     "first_day": "2013-07-02",
+     "last_day": "2013-07-02",
+     "windows": 1477,
+     "flat": 1477,
+     "classes": [
+      "LyingDown"
+     ]
+    },
+    {
+     "session": 250,
+     "first_day": "2013-07-03",
+     "last_day": "2013-07-03",
+     "windows": 57,
+     "flat": 57,
+     "classes": [
+      "Sitting"
+     ]
+    },
+    {
+     "session": 251,
+     "first_day": "2013-07-08",
+     "last_day": "2013-07-08",
+     "windows": 28,
+     "flat": 28,
+     "classes": [
+      "Standing"
+     ]
+    },
+    {
+     "session": 252,
+     "first_day": "2013-07-11",
+     "last_day": "2013-07-11",
+     "windows": 159,
+     "flat": 159,
+     "classes": [
+      "Sitting"
+     ]
+    },
+    {
+     "session": 253,
+     "first_day": "2013-07-11",
+     "last_day": "2013-07-11",
+     "windows": 25,
+     "flat": 25,
+     "classes": [
+      "Sitting"
+     ]
+    },
+    {
+     "session": 254,
+     "first_day": "2013-07-12",
+     "last_day": "2013-07-12",
+     "windows": 1487,
+     "flat": 1487,
+     "classes": [
+      "Sitting"
+     ]
+    },
+    {
+     "session": 255,
+     "first_day": "2013-08-03",
+     "last_day": "2013-08-03",
+     "windows": 21,
+     "flat": 0,
+     "classes": [
+      "Standing"
+     ]
+    },
+    {
+     "session": 256,
+     "first_day": "2013-08-06",
+     "last_day": "2013-08-06",
+     "windows": 36,
+     "flat": 0,
+     "classes": [
+      "Sitting",
+      "Standing"
+     ]
+    },
+    {
+     "session": 257,
+     "first_day": "2013-09-13",
+     "last_day": "2013-09-13",
+     "windows": 23,
+     "flat": 0,
+     "classes": [
+      "Sitting"
+     ]
+    }
+   ]
+  },
+  "1638": {
+   "windows": 59,
+   "flat": 59,
+   "per_class": {
+    "Walking": [
+     0,
+     0
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     59,
+     59
+    ],
+    "Standing": [
+     0,
+     0
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-05-14",
+   "last_day": "2013-05-14",
+   "category": "all-flat"
+  },
+  "1647": {
+   "windows": 34,
+   "flat": 34,
+   "per_class": {
+    "Walking": [
+     0,
+     0
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     9,
+     9
+    ],
+    "Standing": [
+     25,
+     25
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-05-22",
+   "last_day": "2013-05-24",
+   "category": "all-flat"
+  },
+  "1649": {
+   "windows": 20,
+   "flat": 20,
+   "per_class": {
+    "Walking": [
+     0,
+     0
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     0,
+     0
+    ],
+    "Standing": [
+     20,
+     20
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-05-22",
+   "last_day": "2013-05-22",
+   "category": "all-flat"
+  },
+  "1656": {
+   "windows": 38,
+   "flat": 38,
+   "per_class": {
+    "Walking": [
+     2,
+     2
+    ],
+    "Jogging": [
+     14,
+     14
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     12,
+     12
+    ],
+    "Standing": [
+     10,
+     10
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-05-22",
+   "last_day": "2013-05-22",
+   "category": "all-flat"
+  },
+  "1676": {
+   "windows": 154,
+   "flat": 154,
+   "per_class": {
+    "Walking": [
+     34,
+     34
+    ],
+    "Jogging": [
+     37,
+     37
+    ],
+    "Stairs": [
+     27,
+     27
+    ],
+    "Sitting": [
+     20,
+     20
+    ],
+    "Standing": [
+     4,
+     4
+    ],
+    "LyingDown": [
+     32,
+     32
+    ]
+   },
+   "first_day": "2013-06-04",
+   "last_day": "2013-06-04",
+   "category": "all-flat"
+  },
+  "1679": {
+   "windows": 9,
+   "flat": 9,
+   "per_class": {
+    "Walking": [
+     9,
+     9
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     0,
+     0
+    ],
+    "Standing": [
+     0,
+     0
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-06-06",
+   "last_day": "2013-06-06",
+   "category": "all-flat"
+  },
+  "1683": {
+   "windows": 34,
+   "flat": 34,
+   "per_class": {
+    "Walking": [
+     0,
+     0
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     34,
+     34
+    ],
+    "Standing": [
+     0,
+     0
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-06-07",
+   "last_day": "2013-06-07",
+   "category": "all-flat"
+  },
+  "1696": {
+   "windows": 738,
+   "flat": 738,
+   "per_class": {
+    "Walking": [
+     0,
+     0
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     461,
+     461
+    ],
+    "Standing": [
+     277,
+     277
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-06-17",
+   "last_day": "2013-06-17",
+   "category": "all-flat"
+  },
+  "1702": {
+   "windows": 15,
+   "flat": 15,
+   "per_class": {
+    "Walking": [
+     0,
+     0
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     0,
+     0
+    ],
+    "Standing": [
+     15,
+     15
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-06-19",
+   "last_day": "2013-06-19",
+   "category": "all-flat"
+  },
+  "1713": {
+   "windows": 15,
+   "flat": 15,
+   "per_class": {
+    "Walking": [
+     0,
+     0
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     15,
+     15
+    ],
+    "Standing": [
+     0,
+     0
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-07-02",
+   "last_day": "2013-07-02",
+   "category": "all-flat"
+  },
+  "1715": {
+   "windows": 13,
+   "flat": 13,
+   "per_class": {
+    "Walking": [
+     0,
+     0
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     13,
+     13
+    ],
+    "Standing": [
+     0,
+     0
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-07-02",
+   "last_day": "2013-07-02",
+   "category": "all-flat"
+  },
+  "1719": {
+   "windows": 16,
+   "flat": 16,
+   "per_class": {
+    "Walking": [
+     0,
+     0
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     16,
+     16
+    ],
+    "Standing": [
+     0,
+     0
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-07-04",
+   "last_day": "2013-07-04",
+   "category": "all-flat"
+  },
+  "1723": {
+   "windows": 24,
+   "flat": 24,
+   "per_class": {
+    "Walking": [
+     0,
+     0
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     0,
+     0
+    ],
+    "Standing": [
+     0,
+     0
+    ],
+    "LyingDown": [
+     24,
+     24
+    ]
+   },
+   "first_day": "2013-07-09",
+   "last_day": "2013-07-09",
+   "category": "all-flat"
+  },
+  "1724": {
+   "windows": 48,
+   "flat": 48,
+   "per_class": {
+    "Walking": [
+     0,
+     0
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     21,
+     21
+    ],
+    "Standing": [
+     4,
+     4
+    ],
+    "LyingDown": [
+     23,
+     23
+    ]
+   },
+   "first_day": "2013-07-10",
+   "last_day": "2013-07-10",
+   "category": "all-flat"
+  },
+  "1726": {
+   "windows": 21,
+   "flat": 21,
+   "per_class": {
+    "Walking": [
+     0,
+     0
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     0,
+     0
+    ],
+    "Standing": [
+     0,
+     0
+    ],
+    "LyingDown": [
+     21,
+     21
+    ]
+   },
+   "first_day": "2013-07-11",
+   "last_day": "2013-07-11",
+   "category": "all-flat"
+  },
+  "1727": {
+   "windows": 37,
+   "flat": 37,
+   "per_class": {
+    "Walking": [
+     37,
+     37
+    ],
+    "Jogging": [
+     0,
+     0
+    ],
+    "Stairs": [
+     0,
+     0
+    ],
+    "Sitting": [
+     0,
+     0
+    ],
+    "Standing": [
+     0,
+     0
+    ],
+    "LyingDown": [
+     0,
+     0
+    ]
+   },
+   "first_day": "2013-07-12",
+   "last_day": "2013-07-12",
+   "category": "all-flat"
+  }
+ },
+ "days": {
+  "flat": [
+   "2013-05-14",
+   "2013-07-12"
+  ],
+  "gravity": [
+   "2008-01-10",
+   "2013-09-19"
+  ]
+ },
+ "raw_rows": {
+  "flat": {
+   "rows": 577306,
+   "sessions": 47,
+   "exact_zero_fraction": 0.008094494081128552,
+   "abs_value_median": 0.0106901415,
+   "row_norm_pct_5_50_95": [
+    0.008,
+    0.024,
+    2.437
+   ],
+   "x_resolution_per_session_pct_10_50_90": [
+    0.0002806559999999792,
+    0.0010649999999996496,
+    0.0012217155999999924
+   ]
+  },
+  "gravity": {
+   "rows": 2150785,
+   "sessions": 227,
+   "exact_zero_fraction": 0.002604165455868439,
+   "abs_value_median": 3.91,
+   "row_norm_pct_5_50_95": [
+    4.702,
+    9.945,
+    20.548
+   ],
+   "x_resolution_per_session_pct_10_50_90": [
+    0.0005981799999998039,
+    0.019999999999999574,
+    0.03845669999999899
+   ]
+  }
+ },
+ "folds": [
+  {
+   "train": {
+    "windows": 16442,
+    "flat": 845,
+    "per_class": {
+     "Walking": [
+      269,
+      8040
+     ],
+     "Jogging": [
+      51,
+      2332
+     ],
+     "Stairs": [
+      64,
+      355
+     ],
+     "Sitting": [
+      230,
+      3001
+     ],
+     "Standing": [
+      175,
+      1679
+     ],
+     "LyingDown": [
+      56,
+      1035
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 7771,
+     "Jogging": 2281,
+     "Stairs": 291,
+     "Sitting": 2771,
+     "Standing": 1504,
+     "LyingDown": 979
+    },
+    "flat_users": {
+     "1238": 314,
+     "1676": 154,
+     "194": 138,
+     "1638": 59,
+     "1656": 38,
+     "1647": 34,
+     "1683": 34,
+     "1723": 24,
+     "1719": 16,
+     "1713": 15,
+     "1715": 13,
+     "1501": 6
+    }
+   },
+   "val": {
+    "windows": 2128,
+    "flat": 738,
+    "per_class": {
+     "Walking": [
+      84,
+      1016
+     ],
+     "Jogging": [
+      32,
+      297
+     ],
+     "Stairs": [
+      45,
+      45
+     ],
+     "Sitting": [
+      333,
+      406
+     ],
+     "Standing": [
+      180,
+      233
+     ],
+     "LyingDown": [
+      64,
+      131
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 932,
+     "Jogging": 265,
+     "Stairs": 0,
+     "Sitting": 73,
+     "Standing": 53,
+     "LyingDown": 67
+    },
+    "flat_users": {
+     "1696": 371,
+     "1117": 130,
+     "1320": 105,
+     "1319": 91,
+     "1724": 25,
+     "1726": 11,
+     "1679": 5
+    }
+   },
+   "test": {
+    "windows": 3697,
+    "flat": 1695,
+    "per_class": {
+     "Walking": [
+      36,
+      1263
+     ],
+     "Jogging": [
+      0,
+      349
+     ],
+     "Stairs": [
+      1,
+      52
+     ],
+     "Sitting": [
+      879,
+      1034
+     ],
+     "Standing": [
+      40,
+      247
+     ],
+     "LyingDown": [
+      739,
+      752
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 1227,
+     "Jogging": 349,
+     "Stairs": 51,
+     "Sitting": 155,
+     "Standing": 207,
+     "LyingDown": 13
+    },
+    "flat_users": {
+     "1603": 1658,
+     "1727": 19,
+     "1649": 10,
+     "1702": 8
+    }
+   }
+  },
+  {
+   "train": {
+    "windows": 16270,
+    "flat": 1085,
+    "per_class": {
+     "Walking": [
+      341,
+      8041
+     ],
+     "Jogging": [
+      51,
+      2291
+     ],
+     "Stairs": [
+      99,
+      332
+     ],
+     "Sitting": [
+      340,
+      2890
+     ],
+     "Standing": [
+      136,
+      1696
+     ],
+     "LyingDown": [
+      118,
+      1020
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 7700,
+     "Jogging": 2240,
+     "Stairs": 233,
+     "Sitting": 2550,
+     "Standing": 1560,
+     "LyingDown": 902
+    },
+    "flat_users": {
+     "1238": 314,
+     "1117": 252,
+     "1320": 205,
+     "1638": 59,
+     "1724": 48,
+     "1656": 38,
+     "1727": 37,
+     "1683": 34,
+     "1723": 24,
+     "1726": 21,
+     "1719": 16,
+     "1713": 15,
+     "1715": 13,
+     "1679": 9
+    }
+   },
+   "val": {
+    "windows": 3295,
+    "flat": 1768,
+    "per_class": {
+     "Walking": [
+      47,
+      1011
+     ],
+     "Jogging": [
+      0,
+      273
+     ],
+     "Stairs": [
+      1,
+      49
+     ],
+     "Sitting": [
+      896,
+      1019
+     ],
+     "Standing": [
+      85,
+      199
+     ],
+     "LyingDown": [
+      739,
+      744
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 964,
+     "Jogging": 273,
+     "Stairs": 48,
+     "Sitting": 123,
+     "Standing": 114,
+     "LyingDown": 5
+    },
+    "flat_users": {
+     "1603": 1658,
+     "194": 70,
+     "1647": 19,
+     "1649": 10,
+     "1702": 8,
+     "1501": 3
+    }
+   },
+   "test": {
+    "windows": 2621,
+    "flat": 544,
+    "per_class": {
+     "Walking": [
+      37,
+      1272
+     ],
+     "Jogging": [
+      33,
+      397
+     ],
+     "Stairs": [
+      27,
+      61
+     ],
+     "Sitting": [
+      260,
+      473
+     ],
+     "Standing": [
+      155,
+      273
+     ],
+     "LyingDown": [
+      32,
+      145
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 1235,
+     "Jogging": 364,
+     "Stairs": 34,
+     "Sitting": 213,
+     "Standing": 118,
+     "LyingDown": 113
+    },
+    "flat_users": {
+     "1696": 371,
+     "1319": 91,
+     "1676": 82
+    }
+   }
+  },
+  {
+   "train": {
+    "windows": 16188,
+    "flat": 1842,
+    "per_class": {
+     "Walking": [
+      339,
+      8041
+     ],
+     "Jogging": [
+      62,
+      2331
+     ],
+     "Stairs": [
+      124,
+      332
+     ],
+     "Sitting": [
+      783,
+      2818
+     ],
+     "Standing": [
+      455,
+      1713
+     ],
+     "LyingDown": [
+      79,
+      953
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 7702,
+     "Jogging": 2269,
+     "Stairs": 208,
+     "Sitting": 2035,
+     "Standing": 1258,
+     "LyingDown": 874
+    },
+    "flat_users": {
+     "1696": 738,
+     "1238": 314,
+     "1117": 252,
+     "1320": 205,
+     "1319": 176,
+     "1638": 59,
+     "1647": 34,
+     "1683": 34,
+     "1713": 15,
+     "1679": 9,
+     "1501": 6
+    }
+   },
+   "val": {
+    "windows": 3371,
+    "flat": 1777,
+    "per_class": {
+     "Walking": [
+      54,
+      1012
+     ],
+     "Jogging": [
+      20,
+      292
+     ],
+     "Stairs": [
+      15,
+      50
+     ],
+     "Sitting": [
+      890,
+      1050
+     ],
+     "Standing": [
+      42,
+      198
+     ],
+     "LyingDown": [
+      756,
+      769
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 958,
+     "Jogging": 272,
+     "Stairs": 35,
+     "Sitting": 160,
+     "Standing": 156,
+     "LyingDown": 13
+    },
+    "flat_users": {
+     "1603": 1658,
+     "1676": 82,
+     "1727": 19,
+     "1649": 10,
+     "1702": 8
+    }
+   },
+   "test": {
+    "windows": 2599,
+    "flat": 154,
+    "per_class": {
+     "Walking": [
+      31,
+      1268
+     ],
+     "Jogging": [
+      8,
+      359
+     ],
+     "Stairs": [
+      0,
+      60
+     ],
+     "Sitting": [
+      45,
+      489
+     ],
+     "Standing": [
+      35,
+      267
+     ],
+     "LyingDown": [
+      35,
+      156
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 1237,
+     "Jogging": 351,
+     "Stairs": 60,
+     "Sitting": 444,
+     "Standing": 232,
+     "LyingDown": 121
+    },
+    "flat_users": {
+     "194": 70,
+     "1724": 25,
+     "1656": 20,
+     "1723": 12,
+     "1726": 11,
+     "1719": 9,
+     "1715": 7
+    }
+   }
+  },
+  {
+   "train": {
+    "windows": 16164,
+    "flat": 1766,
+    "per_class": {
+     "Walking": [
+      352,
+      8040
+     ],
+     "Jogging": [
+      76,
+      2338
+     ],
+     "Stairs": [
+      89,
+      354
+     ],
+     "Sitting": [
+      639,
+      2815
+     ],
+     "Standing": [
+      481,
+      1616
+     ],
+     "LyingDown": [
+      129,
+      1001
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 7688,
+     "Jogging": 2262,
+     "Stairs": 265,
+     "Sitting": 2176,
+     "Standing": 1135,
+     "LyingDown": 872
+    },
+    "flat_users": {
+     "1696": 738,
+     "1238": 314,
+     "1319": 176,
+     "1676": 154,
+     "194": 138,
+     "1724": 48,
+     "1656": 38,
+     "1727": 37,
+     "1647": 34,
+     "1723": 24,
+     "1726": 21,
+     "1719": 16,
+     "1715": 13,
+     "1679": 9,
+     "1501": 6
+    }
+   },
+   "val": {
+    "windows": 3345,
+    "flat": 1806,
+    "per_class": {
+     "Walking": [
+      48,
+      1013
+     ],
+     "Jogging": [
+      19,
+      286
+     ],
+     "Stairs": [
+      20,
+      38
+     ],
+     "Sitting": [
+      915,
+      1051
+     ],
+     "Standing": [
+      52,
+      205
+     ],
+     "LyingDown": [
+      752,
+      752
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 965,
+     "Jogging": 267,
+     "Stairs": 18,
+     "Sitting": 136,
+     "Standing": 153,
+     "LyingDown": 0
+    },
+    "flat_users": {
+     "1603": 1658,
+     "1117": 130,
+     "1649": 10,
+     "1702": 8
+    }
+   },
+   "test": {
+    "windows": 2619,
+    "flat": 160,
+    "per_class": {
+     "Walking": [
+      29,
+      1267
+     ],
+     "Jogging": [
+      0,
+      359
+     ],
+     "Stairs": [
+      13,
+      60
+     ],
+     "Sitting": [
+      92,
+      481
+     ],
+     "Standing": [
+      13,
+      306
+     ],
+     "LyingDown": [
+      13,
+      146
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 1238,
+     "Jogging": 359,
+     "Stairs": 47,
+     "Sitting": 389,
+     "Standing": 293,
+     "LyingDown": 133
+    },
+    "flat_users": {
+     "1320": 105,
+     "1638": 30,
+     "1683": 17,
+     "1713": 8
+    }
+   }
+  },
+  {
+   "train": {
+    "windows": 16100,
+    "flat": 1562,
+    "per_class": {
+     "Walking": [
+      193,
+      8044
+     ],
+     "Jogging": [
+      39,
+      2321
+     ],
+     "Stairs": [
+      50,
+      352
+     ],
+     "Sitting": [
+      761,
+      2796
+     ],
+     "Standing": [
+      397,
+      1783
+     ],
+     "LyingDown": [
+      122,
+      804
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 7851,
+     "Jogging": 2282,
+     "Stairs": 302,
+     "Sitting": 2035,
+     "Standing": 1386,
+     "LyingDown": 682
+    },
+    "flat_users": {
+     "1696": 738,
+     "1320": 205,
+     "1319": 176,
+     "194": 138,
+     "1638": 59,
+     "1724": 48,
+     "1656": 38,
+     "1727": 37,
+     "1683": 34,
+     "1723": 24,
+     "1726": 21,
+     "1719": 16,
+     "1713": 15,
+     "1715": 13
+    }
+   },
+   "val": {
+    "windows": 3370,
+    "flat": 1758,
+    "per_class": {
+     "Walking": [
+      35,
+      1012
+     ],
+     "Jogging": [
+      20,
+      286
+     ],
+     "Stairs": [
+      15,
+      50
+     ],
+     "Sitting": [
+      890,
+      1051
+     ],
+     "Standing": [
+      42,
+      183
+     ],
+     "LyingDown": [
+      756,
+      788
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 977,
+     "Jogging": 266,
+     "Stairs": 35,
+     "Sitting": 161,
+     "Standing": 141,
+     "LyingDown": 32
+    },
+    "flat_users": {
+     "1603": 1658,
+     "1676": 82,
+     "1649": 10,
+     "1702": 8
+    }
+   },
+   "test": {
+    "windows": 2632,
+    "flat": 318,
+    "per_class": {
+     "Walking": [
+      125,
+      1267
+     ],
+     "Jogging": [
+      19,
+      367
+     ],
+     "Stairs": [
+      38,
+      49
+     ],
+     "Sitting": [
+      56,
+      496
+     ],
+     "Standing": [
+      67,
+      244
+     ],
+     "LyingDown": [
+      13,
+      209
+     ]
+    },
+    "gravity_per_class": {
+     "Walking": 1142,
+     "Jogging": 348,
+     "Stairs": 11,
+     "Sitting": 440,
+     "Standing": 177,
+     "LyingDown": 196
+    },
+    "flat_users": {
+     "1238": 161,
+     "1117": 130,
+     "1647": 19,
+     "1679": 5,
+     "1501": 3
+    }
+   }
+  }
+ ],
+ "test_pooled": {
+  "windows": 14168,
+  "per_class": {
+   "Walking": [
+    258,
+    6337
+   ],
+   "Jogging": [
+    60,
+    1831
+   ],
+   "Stairs": [
+    79,
+    282
+   ],
+   "Sitting": [
+    1332,
+    2973
+   ],
+   "Standing": [
+    310,
+    1337
+   ],
+   "LyingDown": [
+    832,
+    1408
+   ]
+  }
+ },
+ "transformed": {
+  "file": "WISDM_at_v2.0_transformed.arff",
+  "sha256": "b5120eb6370c01e0cf23e6459f7f2b2a147a06d51b1ff21c4abea0dbe436ae28",
+  "source": "WISDM_at_latest.tar.gz from https://www.cis.fordham.edu/wisdm/includes/datasets/latest/",
+  "examples": 5435,
+  "flat": 1441,
+  "per_class": {
+   "Walking": [
+    205,
+    2185
+   ],
+   "Jogging": [
+    75,
+    130
+   ],
+   "Stairs": [
+    56,
+    251
+   ],
+   "Sitting": [
+    299,
+    1410
+   ],
+   "Standing": [
+    419,
+    840
+   ],
+   "LyingDown": [
+    387,
+    619
+   ]
+  },
+  "users_flat_theirs": 15,
+  "users_flat_ours_eval": 23,
+  "users_flat_in_both": 13,
+  "per_user": {
+   "194": {
+    "theirs": [
+     41,
+     170
+    ],
+    "ours_eval": [
+     70,
+     178
+    ]
+   },
+   "1104": {
+    "theirs": [
+     108,
+     218
+    ],
+    "ours_eval": [
+     0,
+     100
+    ]
+   },
+   "1117": {
+    "theirs": [
+     145,
+     145
+    ],
+    "ours_eval": [
+     130,
+     130
+    ]
+   },
+   "1238": {
+    "theirs": [
+     264,
+     264
+    ],
+    "ours_eval": [
+     161,
+     294
+    ]
+   },
+   "1319": {
+    "theirs": [
+     63,
+     571
+    ],
+    "ours_eval": [
+     91,
+     142
+    ]
+   },
+   "1320": {
+    "theirs": [
+     105,
+     105
+    ],
+    "ours_eval": [
+     105,
+     105
+    ]
+   },
+   "1501": {
+    "theirs": [
+     0,
+     0
+    ],
+    "ours_eval": [
+     3,
+     3
+    ]
+   },
+   "1603": {
+    "theirs": [
+     462,
+     637
+    ],
+    "ours_eval": [
+     1658,
+     1848
+    ]
+   },
+   "1638": {
+    "theirs": [
+     0,
+     0
+    ],
+    "ours_eval": [
+     30,
+     30
+    ]
+   },
+   "1647": {
+    "theirs": [
+     0,
+     0
+    ],
+    "ours_eval": [
+     19,
+     19
+    ]
+   },
+   "1649": {
+    "theirs": [
+     0,
+     0
+    ],
+    "ours_eval": [
+     10,
+     10
+    ]
+   },
+   "1656": {
+    "theirs": [
+     0,
+     0
+    ],
+    "ours_eval": [
+     20,
+     20
+    ]
+   },
+   "1676": {
+    "theirs": [
+     79,
+     79
+    ],
+    "ours_eval": [
+     82,
+     82
+    ]
+   },
+   "1679": {
+    "theirs": [
+     5,
+     5
+    ],
+    "ours_eval": [
+     5,
+     5
+    ]
+   },
+   "1683": {
+    "theirs": [
+     18,
+     18
+    ],
+    "ours_eval": [
+     17,
+     17
+    ]
+   },
+   "1696": {
+    "theirs": [
+     14,
+     14
+    ],
+    "ours_eval": [
+     371,
+     371
+    ]
+   },
+   "1702": {
+    "theirs": [
+     0,
+     0
+    ],
+    "ours_eval": [
+     8,
+     8
+    ]
+   },
+   "1707": {
+    "theirs": [
+     111,
+     111
+    ],
+    "ours_eval": [
+     0,
+     59
+    ]
+   },
+   "1713": {
+    "theirs": [
+     0,
+     0
+    ],
+    "ours_eval": [
+     8,
+     8
+    ]
+   },
+   "1715": {
+    "theirs": [
+     0,
+     0
+    ],
+    "ours_eval": [
+     7,
+     7
+    ]
+   },
+   "1719": {
+    "theirs": [
+     0,
+     0
+    ],
+    "ours_eval": [
+     9,
+     9
+    ]
+   },
+   "1723": {
+    "theirs": [
+     12,
+     12
+    ],
+    "ours_eval": [
+     12,
+     12
+    ]
+   },
+   "1724": {
+    "theirs": [
+     5,
+     5
+    ],
+    "ours_eval": [
+     25,
+     25
+    ]
+   },
+   "1726": {
+    "theirs": [
+     9,
+     9
+    ],
+    "ours_eval": [
+     11,
+     11
+    ]
+   },
+   "1727": {
+    "theirs": [
+     0,
+     0
+    ],
+    "ours_eval": [
+     19,
+     19
+    ]
+   }
+  }
+ }
+}
