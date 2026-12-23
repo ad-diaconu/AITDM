@@ -1,0 +1,23 @@
+# E8 step 2: non-IID aggregation strategies vs FedAvg / FedBN (BACKLOG E8, issue #8).
+# One line = one array task = 5 folds x seeds 1-3. Values pre-registered from the fold-0 tuning
+# (outputs/wisdm_fl_tune/tuning.json, results commit 1bee8d4); FedProx + local BN reuses FedProx's mu.
+# R = 80 for every line, FedAvg / FedBN references included (re-run on this commit, tag e8).
+#   bash Fep/submit.sh -p dgxh100 --array=0-13%2 fl_array experiments/runs/e8_strategies.txt
+# Summary (Holm families of the e8 tag of their own):
+#   python experiments/summarize_fl.py --own-family e8 [--skip-central-reeval]
+# --- s3, K = 5
+--split s3 --clients 5 --model fcn --strategy fedavg --rounds 80 --tag e8
+--split s3 --clients 5 --model fcn --strategy fedbn --rounds 80 --tag e8
+--split s3 --clients 5 --model fcn --strategy fedprox --rounds 80 --config "proximal-mu=0.1" --tag e8
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.95" --tag e8
+--split s3 --clients 5 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.1" --tag e8
+--split s3 --clients 5 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.1" --tag e8
+--split s3 --clients 5 --model fcn --strategy fedprox --local-bn --rounds 80 --config "proximal-mu=0.1" --tag e8
+# --- s2, K = 3
+--split s2 --clients 3 --model fcn --strategy fedavg --rounds 80 --tag e8
+--split s2 --clients 3 --model fcn --strategy fedbn --rounds 80 --tag e8
+--split s2 --clients 3 --model fcn --strategy fedprox --rounds 80 --config "proximal-mu=0.001" --tag e8
+--split s2 --clients 3 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.6" --tag e8
+--split s2 --clients 3 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.3" --tag e8
+--split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.03" --tag e8
+--split s2 --clients 3 --model fcn --strategy fedprox --local-bn --rounds 80 --config "proximal-mu=0.001" --tag e8
