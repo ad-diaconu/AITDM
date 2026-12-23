@@ -30,7 +30,7 @@ RQ1–RQ4 are the Stage 1 questions (`docs/experiment_setup_federated.md` §1). 
 
 | ID | Title | Description | Branch | P | Status |
 |---|---|---|---|---|---|
-| E0 | tutorial: the workflow in a few minutes | A demo, not a result: centralised FCN (5 epochs) and FedAvg / FedBN on S2 K = 5 (10 rounds), fold 0 and seed 1 only, on one GPU (bash Fep/submit.sh tutorial). Walk it from this row through both review agents to done, as in docs/tutorial.md. | `exp-tutorial-demo` | P2 | todo |
+| E0 | tutorial: the workflow in a few minutes | A demo, not a result: centralised FCN (5 epochs) and FedAvg / FedBN on S2 K = 5 (10 rounds), fold 0 and seed 1 only, on one GPU (bash Fep/submit.sh tutorial). Walked through both review agents as in docs/tutorial.md (SOUND WITH CAVEATS); the branch is kept, not merged. | `exp-tutorial-demo` | P2 | done |
 | E1 | centralised baseline: FCN vs. LSTM | Both models on 5 subject-wise folds × 3 seeds, best validation macro-F1: the reference for every federated run. FCN 0.539 ± 0.023, LSTM 0.532 ± 0.035, no significant difference. RQ1. | `stage1-experiments` | P0 | done |
 | E2 | K = 1 sanity check | S0 with one client and FedAvg must reproduce the centralised result: 0.548 ± 0.031 vs. 0.539 (Δ +0.010, n.s.). RQ1. | `stage1-experiments` | P0 | done |
 | E3 | FedAvg vs. FedBN on S0–S2, K = 5 | The primary matrix: FCN FedAvg / FedBN and LSTM FedAvg on the IID, natural and user-Dirichlet splits. Federated training costs nothing measurable, and FedBN doubles the worst S2 client (0.135 → 0.280). RQ1–RQ4. | `stage1-experiments` | P0 | done |
