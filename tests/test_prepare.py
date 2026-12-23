@@ -34,3 +34,18 @@ def test_cleaning_drops_duplicates_and_corrupt_rows(tmp_path):
     df, log = prepare_wisdm.load_and_clean(raw)
     assert len(df) == 2
     assert log["C3_duplicate_rows"] == 1 and log["C4_corrupt_rows"] == 1
+
+
+def test_window_info_does_not_change_the_windows(windows, tmp_path):
+    from synthetic_wisdm import make
+
+    x, y, users, is_eval, _ = windows
+    make(tmp_path / "raw.txt")
+    df, _ = prepare_wisdm.load_and_clean(tmp_path / "raw.txt")
+    x2, y2, u2, e2, seg, t0 = prepare_wisdm.make_windows(df, 200, 100, 200, 1000, return_info=True)
+    assert np.array_equal(x, x2) and np.array_equal(y, y2) and np.array_equal(users, u2)
+    assert np.array_equal(is_eval, e2) and len(seg) == len(t0) == len(x)
+    # windows of one segment start every train_stride samples (100 x 50 ms) and share a user
+    for s in np.unique(seg)[:5]:
+        m = seg == s
+        assert len(set(u2[m])) == 1 and (np.diff(t0[m]) == 100 * 50).all()
