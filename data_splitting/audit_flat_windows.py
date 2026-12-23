@@ -28,6 +28,14 @@ from flat_windows import FLAT_THRESHOLD, flat_mask, gravity_norm
 from prepare_wisdm import CLASSES, load_and_clean, make_windows
 
 SWEEP = [0.5, 1.0, 2.0, 3.0, 5.0, 7.0]
+# the step of many flat sessions' raw values: 0.0175 deg/s in rad/s, a common phone gyroscope resolution
+QUANTUM = 3.0543262e-4
+
+
+def on_grid(v: np.ndarray, q: float = QUANTUM) -> np.ndarray:
+    """True for non-zero values that are integer multiples of q (to float32 precision)."""
+    k = np.round(v / q)
+    return (k != 0) & (np.abs(v - k * q) <= 1e-6 * np.maximum(np.abs(v), q))
 
 
 def by_class(mask: np.ndarray, y: np.ndarray) -> dict:
@@ -93,7 +101,7 @@ def main() -> None:
     out = {"rule": f"||mean over the window of (x, y, z)|| < {FLAT_THRESHOLD} m/s^2 (data_splitting/flat_windows.py)",
            "threshold": FLAT_THRESHOLD, "n_windows": int(len(y)), "n_eval_windows": int(ev.sum()),
            "flat_windows": int(flat.sum()), "flat_eval_windows": int((flat & ev).sum()),
-           "per_class": by_class(flat, y), "per_class_eval": by_class(flat & ev, y),
+           "per_class": by_class(flat, y), "per_class_eval": by_class(flat[ev], y[ev]),
            "threshold_check": threshold_check(g, mon, y, users, ev)}
 
     # signal inside the windows: static = noise only? dynamic = motion without gravity?
@@ -149,6 +157,9 @@ def main() -> None:
     gravity_days = t_day[~flat]
     out["days"] = {"flat": [str(t_day[flat].min()), str(t_day[flat].max())],
                    "gravity": [str(gravity_days.min()), str(gravity_days.max())]}
+    inside = ~flat & (t_day >= t_day[flat].min()) & (t_day <= t_day[flat].max())
+    out["days"]["gravity_windows_inside_flat_period"] = {
+        "windows": int(inside.sum()), "users": {str(int(u)): int(n) for u, n in Counter(users[inside]).most_common()}}
 
     # raw rows (before interpolation): sessions whose windows are all flat vs. all with gravity
     frac = pd.Series(flat).groupby(sess).mean()
@@ -165,6 +176,13 @@ def main() -> None:
                      "abs_value_median": float(np.median(np.abs(xyz))),
                      "row_norm_pct_5_50_95": np.percentile(np.linalg.norm(xyz, axis=1), [5, 50, 95]).round(3).tolist(),
                      "x_resolution_per_session_pct_10_50_90": np.nanpercentile(res, [10, 50, 90]).tolist()}
+        nz = xyz[xyz != 0]
+        raw[kind]["nonzero_values_on_quantum_grid"] = float(on_grid(nz).mean())
+    flat_rows = df.loc[kind_row == "flat"]
+    raw["quantum"] = QUANTUM
+    raw["flat_on_grid_per_user"] = {
+        str(int(u)): round(float(on_grid(v[v != 0]).mean()), 3)
+        for u, g_ in flat_rows.groupby("user") for v in [g_[["x", "y", "z"]].to_numpy().ravel()]}
     out["raw_rows"] = raw
 
     # folds: flat windows per split and class, the users they come from, and what is left without them
