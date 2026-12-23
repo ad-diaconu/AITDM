@@ -7,7 +7,7 @@ import torch
 from aitdm_fl.task import (CLASSES, balanced_class_weights, bn_state, build_model, confusion,
                            load_state, metrics, scores, shared_state, train, uses_local_bn)
 from run_seeds import method_name, parse_overrides
-from summarize_fl import fedavg_reference
+from summarize_fl import equivalence, fedavg_reference, fedbn_reference, method_tag
 
 
 @pytest.mark.parametrize("name", ["fcn", "lstm"])
@@ -75,6 +75,25 @@ def test_method_names_and_fedavg_reference():
     assert fedavg_reference("fcn-fedbn-e3", "fcn", "fedbn") == "fcn-fedavg-e3"
     assert fedavg_reference("fcn-krum-localbn-signflip", "fcn", "krum") == "fcn-fedavg-signflip"
     assert fedavg_reference("lstm-fedavg-r80", "lstm", "fedavg") is None
+
+
+def test_fedbn_reference_and_tag():
+    assert fedbn_reference("fcn-fedprox-localbn-e8", "fcn", "fedprox") == "fcn-fedbn-e8"
+    assert fedbn_reference("fcn-fedyogi-e8", "fcn", "fedyogi") == "fcn-fedbn-e8"
+    assert fedbn_reference("fcn-fedbn-e8", "fcn", "fedbn") is None
+    assert fedbn_reference("fcn-fedavg-e8", "fcn", "fedavg") is None
+    assert method_tag("fcn-fedprox-localbn-e8", "fcn", "fedprox") == "-e8"
+    assert method_tag("fcn-fedavg", "fcn", "fedavg") == ""
+
+
+def test_equivalence_uses_fold_means():
+    b = {(f, s): 0.5 for f in range(5) for s in (1, 2, 3)}
+    close = {(f, s): 0.5 + 0.001 * (f - 2) + 0.002 * (s - 2) for f, s in b}  # seeds average out
+    eq = equivalence(close, b, margin=0.01)
+    assert eq["folds"] == 5 and abs(eq["mean_diff"]) < 1e-12 and eq["equivalent"]
+    far = {(f, s): 0.5 + 0.03 * (f - 2) for f, s in b}  # mean 0 but wide spread over folds
+    assert not equivalence(far, b, margin=0.01)["equivalent"]
+    assert equivalence({(0, 1): 0.5}, {(0, 1): 0.5}) is None
 
 
 def test_parse_overrides():
