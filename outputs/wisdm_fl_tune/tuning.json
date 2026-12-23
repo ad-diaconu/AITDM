@@ -1,0 +1,792 @@
+{
+ "s2_K3": {
+  "fcn-fedadam": {
+   "key": "server-lr",
+   "grid": {
+    "0.001": {
+     "val_f1_mean": 0.4731783629958854,
+     "val_f1_std": 0.03766976455737804,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      19,
+      22,
+      20
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.003": {
+     "val_f1_mean": 0.4556940703995456,
+     "val_f1_std": 0.018192806451686406,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      9,
+      8,
+      24
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.01": {
+     "val_f1_mean": 0.5169672898561596,
+     "val_f1_std": 0.004766000868743026,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      29,
+      28,
+      24
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.03": {
+     "val_f1_mean": 0.5271674351841961,
+     "val_f1_std": 0.028172171811255902,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      13,
+      21,
+      12
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.1": {
+     "val_f1_mean": 0.5282345741130207,
+     "val_f1_std": 0.015351011984992956,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      12,
+      17,
+      12
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.3": {
+     "val_f1_mean": 0.5330447034719592,
+     "val_f1_std": 0.03185349975924517,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      33,
+      31,
+      22
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    }
+   },
+   "chosen": 0.3,
+   "at_grid_edge": true,
+   "budget_limited": false,
+   "nan_values": []
+  },
+  "fcn-fedavg": {
+   "key": null,
+   "grid": {
+    "None": {
+     "val_f1_mean": 0.5253089541470355,
+     "val_f1_std": 0.0249061809668507,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      15,
+      17,
+      22
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    }
+   }
+  },
+  "fcn-fedavgm": {
+   "key": "server-momentum",
+   "grid": {
+    "0.1": {
+     "val_f1_mean": 0.5303067637450963,
+     "val_f1_std": 0.003649475290010002,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      15,
+      38,
+      13
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.3": {
+     "val_f1_mean": 0.5351735131912004,
+     "val_f1_std": 0.022829901913187484,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      15,
+      17,
+      16
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.6": {
+     "val_f1_mean": 0.5367912657490274,
+     "val_f1_std": 0.023462988818154677,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      20,
+      10,
+      11
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.9": {
+     "val_f1_mean": 0.516963646605966,
+     "val_f1_std": 0.03635387363924645,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      12,
+      17,
+      16
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    }
+   },
+   "chosen": 0.6,
+   "at_grid_edge": false,
+   "budget_limited": false,
+   "nan_values": []
+  },
+  "fcn-fedprox": {
+   "key": "proximal-mu",
+   "grid": {
+    "0.001": {
+     "val_f1_mean": 0.5358863107484552,
+     "val_f1_std": 0.017626845760013846,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      15,
+      28,
+      16
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.01": {
+     "val_f1_mean": 0.5340331357614211,
+     "val_f1_std": 0.0057432133145579965,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      33,
+      20,
+      31
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.1": {
+     "val_f1_mean": 0.486354008391315,
+     "val_f1_std": 0.05953482427413223,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      6,
+      8,
+      51
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "1.0": {
+     "val_f1_mean": 0.44934580680570524,
+     "val_f1_std": 0.022797398075990932,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      6,
+      22,
+      19
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    }
+   },
+   "chosen": 0.001,
+   "at_grid_edge": true,
+   "budget_limited": false,
+   "nan_values": []
+  },
+  "fcn-fedyogi": {
+   "key": "server-lr",
+   "grid": {
+    "0.001": {
+     "val_f1_mean": 0.47355759492128024,
+     "val_f1_std": 0.013591279909421168,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      15,
+      11,
+      13
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.003": {
+     "val_f1_mean": 0.46140744743445256,
+     "val_f1_std": 0.008086432440449242,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      5,
+      8,
+      5
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.01": {
+     "val_f1_mean": 0.5086390984376314,
+     "val_f1_std": 0.0034756175769398083,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      21,
+      17,
+      14
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.03": {
+     "val_f1_mean": 0.551610057028829,
+     "val_f1_std": 0.02940003308872267,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      12,
+      13,
+      19
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.1": {
+     "val_f1_mean": 0.5229694580668759,
+     "val_f1_std": 0.008636246043698656,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      19,
+      8,
+      18
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.3": {
+     "val_f1_mean": 0.518527087632884,
+     "val_f1_std": 0.040811153425441615,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      51,
+      15,
+      44
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    }
+   },
+   "chosen": 0.03,
+   "at_grid_edge": false,
+   "budget_limited": false,
+   "nan_values": []
+  }
+ },
+ "s3_K5": {
+  "fcn-fedadam": {
+   "key": "server-lr",
+   "grid": {
+    "0.001": {
+     "val_f1_mean": 0.38231434029171574,
+     "val_f1_std": 0.007554655054586423,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      35,
+      31,
+      35
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.003": {
+     "val_f1_mean": 0.419731729012577,
+     "val_f1_std": 0.043542690077791414,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      12,
+      45,
+      30
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.01": {
+     "val_f1_mean": 0.4790321115481874,
+     "val_f1_std": 0.004737004097463091,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      22,
+      33,
+      24
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.03": {
+     "val_f1_mean": 0.4800469017585917,
+     "val_f1_std": 0.007506080236469093,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      18,
+      10,
+      20
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.1": {
+     "val_f1_mean": 0.48572335381697807,
+     "val_f1_std": 0.009885583408048865,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      9,
+      9,
+      10
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.3": {
+     "val_f1_mean": 0.47243030893003857,
+     "val_f1_std": 0.003705462603061988,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      21,
+      32,
+      21
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    }
+   },
+   "chosen": 0.1,
+   "at_grid_edge": false,
+   "budget_limited": false,
+   "nan_values": []
+  },
+  "fcn-fedavg": {
+   "key": null,
+   "grid": {
+    "None": {
+     "val_f1_mean": 0.47130601759693524,
+     "val_f1_std": 0.0019622427109083464,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      21,
+      19,
+      22
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    }
+   }
+  },
+  "fcn-fedavgm": {
+   "key": "server-momentum",
+   "grid": {
+    "0.1": {
+     "val_f1_mean": 0.4734718301091074,
+     "val_f1_std": 0.006618283217980902,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      39,
+      27,
+      15
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.3": {
+     "val_f1_mean": 0.4711983286345994,
+     "val_f1_std": 0.010187663783684303,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      27,
+      8,
+      20
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.6": {
+     "val_f1_mean": 0.4837091938550275,
+     "val_f1_std": 0.005926137844705746,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      25,
+      15,
+      13
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.9": {
+     "val_f1_mean": 0.4905263261473289,
+     "val_f1_std": 0.01415605986303955,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      13,
+      25,
+      27
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.95": {
+     "val_f1_mean": 0.5155530868959793,
+     "val_f1_std": 0.01551499697353663,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      13,
+      25,
+      28
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.99": {
+     "val_f1_mean": 0.4921809899745399,
+     "val_f1_std": 0.014528773822208702,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      22,
+      16,
+      11
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    }
+   },
+   "chosen": 0.95,
+   "at_grid_edge": false,
+   "budget_limited": false,
+   "nan_values": []
+  },
+  "fcn-fedprox": {
+   "key": "proximal-mu",
+   "grid": {
+    "0.001": {
+     "val_f1_mean": 0.4615519677654749,
+     "val_f1_std": 0.008632971836427947,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      13,
+      13,
+      27
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.01": {
+     "val_f1_mean": 0.47341102007666835,
+     "val_f1_std": 0.005303214333330935,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      6,
+      18,
+      14
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.1": {
+     "val_f1_mean": 0.47431552172201225,
+     "val_f1_std": 0.009591354820553248,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      41,
+      20,
+      21
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "1.0": {
+     "val_f1_mean": 0.47204320999423266,
+     "val_f1_std": 0.006728168074124597,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      17,
+      38,
+      15
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    }
+   },
+   "chosen": 0.1,
+   "at_grid_edge": false,
+   "budget_limited": false,
+   "nan_values": []
+  },
+  "fcn-fedyogi": {
+   "key": "server-lr",
+   "grid": {
+    "0.001": {
+     "val_f1_mean": 0.4075024289522,
+     "val_f1_std": 0.002315558442855294,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      51,
+      38,
+      48
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.003": {
+     "val_f1_mean": 0.4268372418207204,
+     "val_f1_std": 0.040259284017553694,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      8,
+      45,
+      30
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.01": {
+     "val_f1_mean": 0.4826282428277761,
+     "val_f1_std": 0.007290593530792465,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      21,
+      12,
+      18
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.03": {
+     "val_f1_mean": 0.49601530093644447,
+     "val_f1_std": 0.02671491835567386,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      11,
+      10,
+      10
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.1": {
+     "val_f1_mean": 0.5145479690785101,
+     "val_f1_std": 0.020358532910890282,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      17,
+      12,
+      30
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    },
+    "0.3": {
+     "val_f1_mean": 0.44378333230181816,
+     "val_f1_std": 0.039406374299380216,
+     "seeds": [
+      1,
+      2,
+      3
+     ],
+     "best_rounds": [
+      10,
+      16,
+      32
+     ],
+     "best_round_late": 0,
+     "nan_rounds": 0
+    }
+   },
+   "chosen": 0.1,
+   "at_grid_edge": false,
+   "budget_limited": false,
+   "nan_values": []
+  }
+ }
+}
