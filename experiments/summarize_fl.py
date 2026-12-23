@@ -18,9 +18,12 @@ tags, e.g. -r80, -e3) in the same folder. Per family group:
   * main: every method vs the centralised model, and vs <model>-fedavg[-tag]
   * fairness: worst-client macro-F1 vs <model>-fedavg[-tag]
   * vs FedBN: every method vs <model>-fedbn[-tag] (personalised; a local-BN method's global-BN
-    variant vs FedBN's global-BN variant). A local-BN method also gets an equivalence check
-    against FedBN: the 90 % t-interval of the fold-level mean difference (seeds averaged per fold,
-    so the 5 folds are the independent units) inside +-EQUIV_MARGIN.
+    variant vs FedBN's global-BN variant). Each also gets an equivalence reading: the 90 % t-interval
+    of the fold-level mean difference (seeds averaged per fold, so the 5 folds are the units) is
+    "equivalent" inside +-EQUIV_MARGIN, "different" if it excludes 0, otherwise "inconclusive".
+  * non-flat: runs that recorded the E15 flat windows separately ("nonflat" in results.json) are
+    also compared on test macro-F1 without them, at the round selected on non-flat validation
+    macro-F1: vs FedAvg and vs FedBN (sensitivity of the result to the flat windows).
 """
 
 from __future__ import annotations
@@ -83,8 +86,9 @@ def equivalence(a: dict, b: dict, margin: float = EQUIV_MARGIN) -> dict | None:
         return None
     half = float(t_dist.ppf(0.95, len(d) - 1) * d.std(ddof=1) / np.sqrt(len(d)))
     lo, hi = float(d.mean()) - half, float(d.mean()) + half
+    reading = "equivalent" if -margin < lo and hi < margin else "different" if lo > 0 or hi < 0 else "inconclusive"
     return {"folds": len(d), "mean_diff": float(d.mean()), "ci90": [lo, hi], "margin": margin,
-            "equivalent": bool(-margin < lo and hi < margin)}
+            "reading": reading}
 
 
 def summarise(runs: list[dict], central_by_key: dict, central: Central, pdirs: dict, k: int,
@@ -105,6 +109,7 @@ def summarise(runs: list[dict], central_by_key: dict, central: Central, pdirs: d
     comm = [r["comm_mb_per_round_fedbn_net" if r.get("local_bn", r["strategy"] == "fedbn") and not sub
               else "comm_mb_per_round"]
             for r in runs]
+    nf = [part(r).get("nonflat") for r in runs]
     out = {
         "runs": len(runs),
         "metrics": {
@@ -128,6 +133,12 @@ def summarise(runs: list[dict], central_by_key: dict, central: Central, pdirs: d
                                           and (part(r)["best_round"] if sub else r["best_round"]) > r["rounds_run"] - int(r["config"]["patience"])
                                           for r in runs])),
     }
+    if all(nf):
+        out["metrics"].update({
+            "test_f1_nonflat_at_best": mean_std([x["at_best"]["test"]["f1_macro"] for x in nf]),
+            "val_f1_nonflat": mean_std([x["selected"]["val"]["f1_macro"] for x in nf]),
+            "test_f1_nonflat": mean_std([x["selected"]["test"]["f1_macro"] for x in nf])})
+        out["by_run_nonflat"] = {f"{r['fold']}-{r['seed']}": x["selected"]["test"]["f1_macro"] for r, x in zip(runs, nf)}
     if not sub:
         hist = defaultdict(list)
         for r in runs:
@@ -238,7 +249,7 @@ def main() -> None:
 
     # paired tests: Holm families per experiment (split, K) and tag (see the module docstring)
     for exp, e in experiments.items():
-        families = defaultdict(lambda: {"main": [], "fair": [], "fedbn": []})
+        families = defaultdict(lambda: {"main": [], "fair": [], "fedbn": [], "nonflat": []})
         for name, s in e["methods"].items():
             if s.get("vs_central"):
                 s["vs_central"]["label"] = f"{name} vs centralised {s['model'].upper()}"
@@ -258,6 +269,12 @@ def main() -> None:
                     e["methods"][variant]["vs_fedavg"] = t
                     families[s["family"]]["main"].append(t)
                 # fairness: worst-client macro-F1 of the same run (separate family)
+                if "by_run_nonflat" in e["methods"][variant] and "by_run_nonflat" in e["methods"][avg]:
+                    tn = paired(by_run(e, variant, "by_run_nonflat"), by_run(e, avg, "by_run_nonflat"))
+                    if tn:
+                        tn["label"] = f"non-flat: {variant} vs {avg}"
+                        e["methods"][variant]["vs_fedavg_nonflat"] = tn
+                        families[s["family"]]["nonflat"].append(tn)
                 tw = paired(by_run(e, variant, "by_run_worst"), by_run(e, avg, "by_run_worst"))
                 if tw:
                     tw["label"] = f"worst client: {variant} vs {avg}"
@@ -278,11 +295,20 @@ def main() -> None:
                     t["label"] = f"{variant} vs {ref}"
                     e["methods"][variant]["vs_fedbn"] = t
                     families[s["family"]]["fedbn"].append(t)
-                if _split_name(method, s["model"], s["strategy"])[0]:  # local-BN method: equivalence
-                    eq = equivalence(by_run(e, variant), by_run(e, ref))
-                    if eq:
-                        eq["label"] = f"{variant} vs {ref}"
-                        e["methods"][variant]["equiv_fedbn"] = eq
+                eq = equivalence(by_run(e, variant), by_run(e, ref))
+                if eq:
+                    eq["label"] = f"{variant} vs {ref}"
+                    e["methods"][variant]["equiv_fedbn"] = eq
+                if "by_run_nonflat" in e["methods"][variant] and "by_run_nonflat" in e["methods"][ref]:
+                    tn = paired(by_run(e, variant, "by_run_nonflat"), by_run(e, ref, "by_run_nonflat"))
+                    if tn:
+                        tn["label"] = f"non-flat: {variant} vs {ref}"
+                        e["methods"][variant]["vs_fedbn_nonflat"] = tn
+                        families[s["family"]]["nonflat"].append(tn)
+                    eqn = equivalence(by_run(e, variant, "by_run_nonflat"), by_run(e, ref, "by_run_nonflat"))
+                    if eqn:
+                        eqn["label"] = f"non-flat: {variant} vs {ref}"
+                        e["methods"][variant]["equiv_fedbn_nonflat"] = eqn
         for fam in families.values():
             for tests in fam.values():
                 holm(tests)
@@ -312,7 +338,10 @@ def main() -> None:
                   f"p_holm {vc.get('p_holm', float('nan')):.3f})"
                   + (f" | vs FedAvg {vf['mean_diff']:+.3f} ({vf['wins']}/{vf['pairs']}, p_holm {vf.get('p_holm', float('nan')):.3f})" if vf else "")
                   + (f" | vs FedBN {s['vs_fedbn']['mean_diff']:+.3f} ({s['vs_fedbn']['wins']}/{s['vs_fedbn']['pairs']}, p_holm {s['vs_fedbn'].get('p_holm', float('nan')):.3f})" if s.get('vs_fedbn') else "")
-                  + (f" | equiv FedBN {'yes' if s['equiv_fedbn']['equivalent'] else 'no'} CI90 [{s['equiv_fedbn']['ci90'][0]:+.3f}, {s['equiv_fedbn']['ci90'][1]:+.3f}]" if s.get('equiv_fedbn') else "")
+                  + (f" | vs FedBN {s['equiv_fedbn']['reading']} CI90 [{s['equiv_fedbn']['ci90'][0]:+.3f}, {s['equiv_fedbn']['ci90'][1]:+.3f}]" if s.get('equiv_fedbn') else "")
+                  + (f" | non-flat test F1 {mt['test_f1_nonflat']['mean']:.3f}" if 'test_f1_nonflat' in mt else "")
+                  + (f" vs FedAvg {s['vs_fedavg_nonflat']['mean_diff']:+.3f} (p_holm {s['vs_fedavg_nonflat'].get('p_holm', float('nan')):.3f})" if s.get('vs_fedavg_nonflat') else "")
+                  + (f" vs FedBN {s['vs_fedbn_nonflat']['mean_diff']:+.3f} (p_holm {s['vs_fedbn_nonflat'].get('p_holm', float('nan')):.3f})" if s.get('vs_fedbn_nonflat') else "")
                   + (f" | worst-client vs FedAvg {s['vs_fedavg_worst']['mean_diff']:+.3f} ({s['vs_fedavg_worst']['wins']}/{s['vs_fedavg_worst']['pairs']}, p_holm {s['vs_fedavg_worst'].get('p_holm', float('nan')):.3f})" if s.get('vs_fedavg_worst') else "")
                   + (f" | hit round limit {s['hit_round_limit']*100:.0f}%" if s.get('hit_round_limit') else ""))
     print(f"wrote {args.fl / 'summary_fl.json'} and {args.fl / 'report.html'}")

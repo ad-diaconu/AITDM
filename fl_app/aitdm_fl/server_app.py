@@ -182,6 +182,8 @@ def main(grid: Grid, context: Context) -> None:
             n = sum(int(r[f"{p}_n"]) for r in recs)
             entry[p] = {"cm": cm.tolist(), "loss": sum(float(r[f"{p}_loss_sum"]) for r in recs) / max(n, 1), "n": n}
             summary[f"{p}_f1"] = scores(cm)["f1_macro"]
+            if f"{p}_cm_nonflat" in recs[0]:
+                entry[p]["cm_nonflat"] = np.sum([np.array(r[f"{p}_cm_nonflat"]) for r in recs], axis=0).tolist()
         for r in recs:
             entry["clients"][int(r["client"])] = {
                 "bn_signature": float(r["bn_signature"]),
@@ -213,6 +215,8 @@ def main(grid: Grid, context: Context) -> None:
             if p in ev:
                 s = scores(ev[p]["cm"])
                 h.update({f"{p}_loss": ev[p]["loss"], f"{p}_f1": s["f1_macro"], f"{p}_acc": s["accuracy"]})
+                if "cm_nonflat" in ev[p]:
+                    h[f"{p}_f1_nonflat"] = scores(ev[p]["cm_nonflat"])["f1_macro"]
         history.append(h)
     patience = int(cfg["patience"])
     best, stop = select_round([h["val_f1"] for h in history], patience)
@@ -231,6 +235,18 @@ def main(grid: Grid, context: Context) -> None:
                 "per_client": per_client, "test_per_user_accuracy": user_acc}
 
     selected = evaluation_at(best, "test", "val")
+
+    def nonflat_summary(val_prefix: str, prefix: str, rnd: int) -> dict | None:
+        """The E15 flat windows left out: scores at the selected round, and at the round selected on
+        the non-flat validation macro-F1 (same early-stopping rule)."""
+        if "cm_nonflat" not in eval_log[0][val_prefix]:
+            return None
+        nf_best, nf_stop = select_round([h[f"{val_prefix}_f1_nonflat"] for h in history], patience)
+        at = {r_: {"val": scores(eval_log[r_ - 1][val_prefix]["cm_nonflat"]),
+                   "test": scores(eval_log[r_ - 1][prefix]["cm_nonflat"])} for r_ in {rnd, nf_best}}
+        return {"at_best": at[rnd], "selected": {"best_round": nf_best, "stop_round": nf_stop, **at[nf_best]},
+                "windows": {"val": int(np.sum(eval_log[0][val_prefix]["cm_nonflat"])),
+                            "test": int(np.sum(eval_log[0][prefix]["cm_nonflat"]))}}
     result = {
         "model": cfg["model"], "strategy": cfg["strategy"], "split": info["split"], "num_clients": k,
         "fold": info["fold"], "seed": int(cfg["seed"]), "best_round": best, "stop_round": stop,
@@ -245,6 +261,8 @@ def main(grid: Grid, context: Context) -> None:
         "val": selected["val"], "test": selected["test"], "per_client": selected["per_client"],
         "test_per_user_accuracy": selected["test_per_user_accuracy"], "history": history,
     }
+    if (nf := nonflat_summary("val", "test", best)) is not None:
+        result["nonflat"] = nf
     # Stage-2 settings: only recorded when they differ from plain FedAvg / FedBN, so the
     # results.json of existing experiments keep exactly their format
     stage2 = {key: cfg[key] for key in ("loss-weighting", "dp-noise-multiplier", "malicious-clients")
@@ -266,6 +284,8 @@ def main(grid: Grid, context: Context) -> None:
         g = evaluation_at(g_best, "gtest", "gval")
         result["global_bn"] = {"best_round": g_best, "stop_round": g_stop, "val": g["val"], "test": g["test"],
                                "per_client": g["per_client"], "test_per_user_accuracy": g["test_per_user_accuracy"]}
+        if (nf := nonflat_summary("gval", "gtest", g_best)) is not None:
+            result["global_bn"]["nonflat"] = nf
         sigs = [c["bn_signature"] for c in selected["per_client"].values()]
         result["fedbn_check"] = {"bn_signatures": sigs, "distinct": len(set(np.round(sigs, 6))) == len(sigs)}
 

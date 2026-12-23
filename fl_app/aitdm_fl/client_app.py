@@ -20,7 +20,7 @@ from flwr.app import ArrayRecord, Context, Message, MetricRecord, RecordDict
 from flwr.clientapp import ClientApp
 
 from aitdm_fl.task import (balanced_class_weights, bn_state, build_model, derive_seed, evaluate,
-                           get_device, load_client_file, load_state, run_config, set_seed,
+                           get_device, load_client_file, load_state, nonflat, run_config, set_seed,
                            shared_state, train, uses_local_bn)
 
 app = ClientApp()
@@ -121,9 +121,12 @@ def train_fn(msg: Message, context: Context) -> Message:
 
 
 def _flatten(prefix: str, res: dict) -> dict:
-    return {f"{prefix}_cm": res["cm"], f"{prefix}_loss_sum": res["loss_sum"], f"{prefix}_n": res["n"],
-            f"{prefix}_users": res["users"], f"{prefix}_user_correct": res["user_correct"],
-            f"{prefix}_user_total": res["user_total"]}
+    out = {f"{prefix}_cm": res["cm"], f"{prefix}_loss_sum": res["loss_sum"], f"{prefix}_n": res["n"],
+           f"{prefix}_users": res["users"], f"{prefix}_user_correct": res["user_correct"],
+           f"{prefix}_user_total": res["user_total"]}
+    if "cm_nonflat" in res:
+        out[f"{prefix}_cm_nonflat"] = res["cm_nonflat"]
+    return out
 
 
 @app.evaluate()
@@ -134,15 +137,17 @@ def evaluate_fn(msg: Message, context: Context) -> Message:
     device = get_device()
     local_bn = uses_local_bn(cfg)
     out = {"client": pid, "num-examples": int(len(data["val"][1])), "unit-weight": 1}
+    pdir = str(data_path(context, cfg).parent)
+    keep = {s: nonflat(data[s][0], pdir) for s in ("val", "test")}  # E15 flat windows left out
     if local_bn:
         # the received model carries the client-size-weighted average of all BN layers:
         # what a NEW site without its own BN statistics would use
         global_bn = receive_model(msg, cfg, context, local_bn=False)
-        out.update(_flatten("gval", evaluate(global_bn, *data["val"], device)))
-        out.update(_flatten("gtest", evaluate(global_bn, *data["test"], device)))
+        out.update(_flatten("gval", evaluate(global_bn, *data["val"], device, keep["val"])))
+        out.update(_flatten("gtest", evaluate(global_bn, *data["test"], device, keep["test"])))
     model = receive_model(msg, cfg, context, local_bn=local_bn)
-    out.update(_flatten("val", evaluate(model, *data["val"], device)))
-    out.update(_flatten("test", evaluate(model, *data["test"], device)))
+    out.update(_flatten("val", evaluate(model, *data["val"], device, keep["val"])))
+    out.update(_flatten("test", evaluate(model, *data["test"], device, keep["test"])))
     bn = bn_state(model)
     out["bn_signature"] = float(sum(v.double().sum() for k, v in bn.items() if k.endswith("running_mean"))) if bn else 0.0
     return Message(content=RecordDict({"metrics": MetricRecord(out)}), reply_to=msg)

@@ -4,8 +4,9 @@ naming / config helpers of experiments/run_seeds.py and summarize_fl.py."""
 import numpy as np
 import pytest
 import torch
-from aitdm_fl.task import (CLASSES, balanced_class_weights, bn_state, build_model, confusion,
-                           load_state, metrics, scores, shared_state, train, uses_local_bn)
+from aitdm_fl.task import (CLASSES, balanced_class_weights, bn_state, build_model, confusion, evaluate,
+                           load_state, metrics, nonflat, normalise, scores, shared_state, train,
+                           uses_local_bn)
 from run_seeds import method_name, parse_overrides
 from summarize_fl import equivalence, fedavg_reference, fedbn_reference, method_tag
 
@@ -90,10 +91,39 @@ def test_equivalence_uses_fold_means():
     b = {(f, s): 0.5 for f in range(5) for s in (1, 2, 3)}
     close = {(f, s): 0.5 + 0.001 * (f - 2) + 0.002 * (s - 2) for f, s in b}  # seeds average out
     eq = equivalence(close, b, margin=0.01)
-    assert eq["folds"] == 5 and abs(eq["mean_diff"]) < 1e-12 and eq["equivalent"]
+    assert eq["folds"] == 5 and abs(eq["mean_diff"]) < 1e-12 and eq["reading"] == "equivalent"
     far = {(f, s): 0.5 + 0.03 * (f - 2) for f, s in b}  # mean 0 but wide spread over folds
-    assert not equivalence(far, b, margin=0.01)["equivalent"]
+    assert equivalence(far, b, margin=0.01)["reading"] == "inconclusive"
+    better = {(f, s): 0.55 + 0.002 * (f - 2) for f, s in b}
+    assert equivalence(better, b, margin=0.01)["reading"] == "different"
     assert equivalence({(0, 1): 0.5}, {(0, 1): 0.5}) is None
+
+
+def test_nonflat_is_the_raw_window_mean_rule(tmp_path):
+    """nonflat() on normalised windows = window-mean norm >= 1 m/s^2 on the raw ones (E15 rule)."""
+    import json
+    (tmp_path / "meta.json").write_text(json.dumps({"normalisation": {"mean": [0.1, 2.9, 0.5],
+                                                                      "std": [6.0, 8.0, 4.8]}}))
+    rng = np.random.default_rng(0)
+    raw = rng.normal(0, 3, (400, 200, 3)).astype(np.float32)
+    raw[:200] += rng.uniform(-9.8, 9.8, (200, 1, 3)).astype(np.float32)  # gravity on half of them
+    expected = np.linalg.norm(raw.mean(axis=-2, dtype=np.float64), axis=-1) >= 1.0
+    assert 0 < expected.sum() < len(expected)
+    assert np.array_equal(nonflat(normalise(raw, str(tmp_path)), str(tmp_path)), expected)
+
+
+def test_evaluate_reports_the_nonflat_confusion_matrix():
+    model = build_model("fcn").eval()
+    x = np.random.default_rng(1).normal(size=(30, 200, 3)).astype(np.float32)
+    y = np.arange(30) % len(CLASSES)
+    keep = np.arange(30) % 3 > 0
+    full = evaluate(model, x, y, np.zeros(30, int), "cpu")
+    part = evaluate(model, x, y, np.zeros(30, int), "cpu", keep)
+    assert "cm_nonflat" not in full and part["cm"] == full["cm"]
+    assert sum(part["cm_nonflat"]) == keep.sum()
+    pred_cm = confusion(y[keep], model(torch.from_numpy(x[keep])).argmax(1).numpy())
+    assert part["cm_nonflat"] == pred_cm.reshape(-1).tolist()
+    assert evaluate(model, x[:0], y[:0], y[:0], "cpu", keep[:0])["cm_nonflat"] == [0] * len(CLASSES) ** 2
 
 
 def test_parse_overrides():
