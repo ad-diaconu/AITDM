@@ -44,9 +44,46 @@ STRATEGIES = ["fedavg", "fedbn", "fedprox", "fedavgm", "fedadam", "fedyogi",
               "fedmedian", "fedtrimmedavg", "krum", "qfedavg"]
 
 
-def build_strategy(cfg: dict, k: int, **callbacks):
+class _AverageBuffers:
+    """For FedAdam / FedYogi: the server optimiser steps only the trained weights; the BatchNorm
+    running statistics (`buffer_keys`) take the plain weighted average, as in FedAvg.
+
+    flwr applies the optimiser step to every array it receives. With tau = 1e-3 a coordinate moves
+    by at most about eta per round, so the global model's running means and variances stay near
+    their initial 0 / 1 (E8 tuning: running_var ~1.1-1.9 vs. ~5 with FedAvg) and it is evaluated
+    with the wrong normalisation. The average is the one flwr computes before the optimiser step."""
+
+    def __init__(self, *args, buffer_keys=(), **kwargs):
+        super().__init__(*args, **kwargs)
+        self.buffer_keys = frozenset(buffer_keys)
+        self._averaged_buffers = {}
+
+    def _compute_deltat_and_mt(self, aggregated_arrayrecord):
+        self._averaged_buffers = {key: aggregated_arrayrecord[key] for key in self.buffer_keys
+                                  if key in aggregated_arrayrecord}
+        return super()._compute_deltat_and_mt(aggregated_arrayrecord)
+
+    def aggregate_train(self, server_round, replies):
+        arrays, metrics = super().aggregate_train(server_round, replies)
+        if arrays is not None:
+            for key, value in self._averaged_buffers.items():
+                arrays[key] = value
+        self._averaged_buffers = {}
+        return arrays, metrics
+
+
+class FedAdamBN(_AverageBuffers, FedAdam):
+    """FedAdam with BatchNorm running statistics averaged, not optimised (see _AverageBuffers)."""
+
+
+class FedYogiBN(_AverageBuffers, FedYogi):
+    """FedYogi with BatchNorm running statistics averaged, not optimised (see _AverageBuffers)."""
+
+
+def build_strategy(cfg: dict, k: int, buffer_keys=(), **callbacks):
     """The aggregation strategy of run config 'strategy' (docs/04_aggregation_strategies.md),
-    optionally wrapped in central differential privacy. 'fedbn' aggregates like 'fedavg'."""
+    optionally wrapped in central differential privacy. 'fedbn' aggregates like 'fedavg'.
+    `buffer_keys` are the BatchNorm running statistics, averaged by FedAdam / FedYogi."""
     common = dict(fraction_train=1.0, fraction_evaluate=1.0, min_train_nodes=k,
                   min_evaluate_nodes=k, min_available_nodes=k, **callbacks)
     noise = float(cfg["dp-noise-multiplier"])
@@ -62,9 +99,9 @@ def build_strategy(cfg: dict, k: int, **callbacks):
     elif name == "fedavgm":
         strategy = FedAvgM(server_momentum=float(cfg["server-momentum"]), **common)
     elif name == "fedadam":
-        strategy = FedAdam(eta=float(cfg["server-lr"]), **common)
+        strategy = FedAdamBN(eta=float(cfg["server-lr"]), buffer_keys=buffer_keys, **common)
     elif name == "fedyogi":
-        strategy = FedYogi(eta=float(cfg["server-lr"]), **common)
+        strategy = FedYogiBN(eta=float(cfg["server-lr"]), buffer_keys=buffer_keys, **common)
     elif name == "fedmedian":
         strategy = FedMedian(**common)
     elif name == "fedtrimmedavg":
@@ -158,7 +195,9 @@ def main(grid: Grid, context: Context) -> None:
         stash[server_round] = {k_: v.clone() for k_, v in arrays.to_torch_state_dict().items()}
         return None
 
-    strategy = build_strategy(cfg, k, train_metrics_aggr_fn=train_aggr, evaluate_metrics_aggr_fn=eval_aggr)
+    buffers = [key for key in shared_state(model) if key.endswith(("running_mean", "running_var"))]
+    strategy = build_strategy(cfg, k, buffer_keys=buffers, train_metrics_aggr_fn=train_aggr,
+                              evaluate_metrics_aggr_fn=eval_aggr)
     t0 = time.time()
     rounds = int(cfg["num-server-rounds"])
     strategy.start(grid=grid, initial_arrays=initial, num_rounds=rounds,

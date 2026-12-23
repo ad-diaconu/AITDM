@@ -84,3 +84,37 @@ def test_parse_overrides():
         parse_overrides("seed=3")  # set with --seeds
     with pytest.raises(SystemExit):
         parse_overrides("dp-noise-multipler=1.0")  # typo: would be ignored silently
+
+
+def _train_reply(arrays: dict, n: int):
+    from flwr.app import Array, ArrayRecord, Message, MetricRecord, RecordDict
+    content = RecordDict({"arrays": ArrayRecord({k: Array(v) for k, v in arrays.items()}),
+                          "metrics": MetricRecord({"num-examples": n})})
+    return Message(content, dst_node_id=0, message_type="train")
+
+
+def test_fedadam_and_fedyogi_average_bn_statistics(monkeypatch):
+    """The server optimiser steps the weights; BN running stats take the weighted average."""
+    from aitdm_fl.server_app import FedAdamBN, FedYogiBN
+    from flwr.serverapp.strategy import FedAdam, FedYogi
+    from flwr.supercore.task_identity import TaskIdentity
+
+    for attr in ("_task_id", "_run_id", "_node_id"):  # a Message needs them outside a running app
+        monkeypatch.setattr(TaskIdentity, attr, 1)
+    f32 = np.float32
+    current = {"w": np.zeros(3, f32), "bn.running_var": np.ones(3, f32)}
+    replies = [({"w": np.full(3, 1.0, f32), "bn.running_var": np.full(3, 5.0, f32)}, 1),
+               ({"w": np.full(3, 3.0, f32), "bn.running_var": np.full(3, 9.0, f32)}, 3)]
+
+    def one_round(strategy):
+        strategy.current_arrays = {k: v.copy() for k, v in current.items()}
+        arrays, _ = strategy.aggregate_train(1, [_train_reply(a, n) for a, n in replies])
+        return {k: arrays[k].numpy() for k in current}
+
+    for plain_cls, fixed_cls in ((FedAdam, FedAdamBN), (FedYogi, FedYogiBN)):
+        plain = one_round(plain_cls(eta=0.01))
+        fixed = one_round(fixed_cls(eta=0.01, buffer_keys=["bn.running_var"]))
+        assert plain["bn.running_var"].max() < 1.1                        # the bug: stuck near 1
+        assert np.allclose(fixed["bn.running_var"], (5 * 1 + 9 * 3) / 4)  # weighted average
+        assert np.array_equal(fixed["w"], plain["w"])                     # weights: unchanged step
+        assert (fixed["w"] > 0).all() and (fixed["w"] < 0.1).all()
