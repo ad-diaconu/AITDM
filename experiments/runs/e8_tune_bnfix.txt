@@ -33,3 +33,5 @@
 --split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.3" --tag lr0.3
 # --- edge rule
 --split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.95" --tag m0.95
+# edge rule, second step (job 336124: m0.95 = 0.516 still at the top edge). Submitted alone: --array=25
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.99" --tag m0.99
