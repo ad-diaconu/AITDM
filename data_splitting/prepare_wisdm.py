@@ -56,10 +56,12 @@ def load_and_clean(path: Path) -> tuple[pd.DataFrame, dict]:
 
 
 def make_windows(
-    df: pd.DataFrame, window: int, train_stride: int, eval_stride: int, max_gap_ms: int
+    df: pd.DataFrame, window: int, train_stride: int, eval_stride: int, max_gap_ms: int,
+    return_info: bool = False,
 ):
     """Segment (user / activity change or gap > max_gap_ms), resample to 20 Hz, window.
     Windows are cut every `train_stride`; `is_eval` marks those on the `eval_stride` grid.
+    With `return_info`, also each window's segment number and start timestamp (ms), for audits.
     """
     assert eval_stride % train_stride == 0
     dt = df.groupby("user").ts.diff()
@@ -69,8 +71,8 @@ def make_windows(
         | (dt > max_gap_ms)
         | dt.isna()
     )
-    xs, ys, users, is_eval = [], [], [], []
-    for _, seg in df.groupby(new_seg.cumsum()):
+    xs, ys, users, is_eval, seg_ids, t_starts = [], [], [], [], [], []
+    for seg_id, seg in df.groupby(new_seg.cumsum()):
         t = seg.ts.to_numpy()
         if t[-1] - t[0] < (window - 1) * RATE_MS:
             continue
@@ -84,12 +86,17 @@ def make_windows(
             ys.append(label)
             users.append(user)
             is_eval.append(start % eval_stride == 0)
-    return (
+            seg_ids.append(int(seg_id))
+            t_starts.append(int(grid[start]))
+    out = (
         np.stack(xs),
         np.array(ys, np.int64),
         np.array(users, np.int64),
         np.array(is_eval),
     )
+    if return_info:
+        return out + (np.array(seg_ids, np.int64), np.array(t_starts, np.int64))
+    return out
 
 
 def make_folds(y, users, is_eval, n_folds: int, seed: int):
