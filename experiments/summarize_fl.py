@@ -133,6 +133,9 @@ def summarise(runs: list[dict], central_by_key: dict, central: Central, pdirs: d
                                           and (part(r)["best_round"] if sub else r["best_round"]) > r["rounds_run"] - int(r["config"]["patience"])
                                           for r in runs])),
     }
+    if any(nf) and not all(nf):
+        print(f"WARNING: {runs[0]['model']}-{runs[0]['strategy']} ({sub or 'main'}): {sum(map(bool, nf))} of "
+              f"{len(nf)} runs have non-flat scores; the method's non-flat numbers are left out")
     if all(nf):
         out["metrics"].update({
             "test_f1_nonflat_at_best": mean_std([x["at_best"]["test"]["f1_macro"] for x in nf]),
@@ -268,13 +271,13 @@ def main() -> None:
                     t["label"] = f"{variant} vs {avg}"
                     e["methods"][variant]["vs_fedavg"] = t
                     families[s["family"]]["main"].append(t)
-                # fairness: worst-client macro-F1 of the same run (separate family)
                 if "by_run_nonflat" in e["methods"][variant] and "by_run_nonflat" in e["methods"][avg]:
                     tn = paired(by_run(e, variant, "by_run_nonflat"), by_run(e, avg, "by_run_nonflat"))
                     if tn:
                         tn["label"] = f"non-flat: {variant} vs {avg}"
                         e["methods"][variant]["vs_fedavg_nonflat"] = tn
                         families[s["family"]]["nonflat"].append(tn)
+                # fairness: worst-client macro-F1 of the same run (separate family)
                 tw = paired(by_run(e, variant, "by_run_worst"), by_run(e, avg, "by_run_worst"))
                 if tw:
                     tw["label"] = f"worst client: {variant} vs {avg}"
