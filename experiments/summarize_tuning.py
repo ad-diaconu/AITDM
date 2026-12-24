@@ -52,8 +52,11 @@ def main() -> None:
                                   if len(val) > 1 else 0.0, "seeds": sorted(r["seed"] for r in runs),
                                   "best_rounds": [r["best_round"] for r in sorted(runs, key=lambda r: r["seed"])],
                                   "best_round_late": int(sum(late)),
-                                  "nan_rounds": int(sum(np.isnan(float(h["val_f1"])) for r in runs
-                                                        for h in r["history"]))}
+                                  # any non-finite value in a round (loss too: E8 FedAvgM had finite F1
+                                  # but NaN val/test loss from negative BN variances)
+                                  "nan_rounds": int(sum(any(isinstance(v, float) and not np.isfinite(v)
+                                                            for v in h.values())
+                                                        for r in runs for h in r["history"]))}
         summary[exp] = {}
         for name, grid in sorted(grids.items()):
             entry = {"key": TUNED_KEY.get(name.split("-")[1]),

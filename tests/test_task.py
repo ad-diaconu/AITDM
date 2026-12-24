@@ -167,3 +167,31 @@ def test_fedadam_and_fedyogi_average_bn_statistics(monkeypatch):
         assert np.allclose(fixed["bn.running_var"], (5 * 1 + 9 * 3) / 4)  # weighted average
         assert np.array_equal(fixed["w"], plain["w"])                     # weights: unchanged step
         assert (fixed["w"] > 0).all() and (fixed["w"] < 0.1).all()
+
+
+def test_fedavgm_averages_bn_statistics(monkeypatch):
+    """Server momentum steps the weights; BN running stats take the weighted average every round,
+    so they cannot overshoot below zero (E8: negative running_var -> NaN evaluation)."""
+    from aitdm_fl.server_app import FedAvgMBN
+    from flwr.app import Array, ArrayRecord
+    from flwr.serverapp.strategy import FedAvgM
+    from flwr.supercore.task_identity import TaskIdentity
+
+    for attr in ("_task_id", "_run_id", "_node_id"):
+        monkeypatch.setattr(TaskIdentity, attr, 1)
+    f32 = np.float32
+    rounds = [[({"w": np.full(3, 1.0, f32), "bn.running_var": np.full(3, 0.3, f32)}, 1)],   # 1 -> 0.3
+              [({"w": np.full(3, 2.0, f32), "bn.running_var": np.full(3, 0.35, f32)}, 1)]]
+
+    def run(strategy):
+        strategy.current_arrays = ArrayRecord({"w": Array(np.zeros(3, f32)), "bn.running_var": Array(np.ones(3, f32))})
+        for rnd, replies in enumerate(rounds, start=1):
+            arrays, _ = strategy.aggregate_train(rnd, [_train_reply(a, n) for a, n in replies])
+        return {k: arrays[k].numpy() for k in ("w", "bn.running_var")}, strategy.current_arrays
+
+    plain, _ = run(FedAvgM(server_momentum=0.6))
+    fixed, fixed_current = run(FedAvgMBN(server_momentum=0.6, buffer_keys=["bn.running_var"]))
+    assert (plain["bn.running_var"] < 0).all()                  # the bug: 0.3 - (0.6 * 0.7 - 0.05) < 0
+    assert np.allclose(fixed["bn.running_var"], 0.35)           # the clients' average
+    assert np.allclose(fixed_current["bn.running_var"].numpy(), 0.35)  # and the next round starts from it
+    assert np.array_equal(fixed["w"], plain["w"])               # weights: unchanged momentum step

@@ -72,6 +72,27 @@ class _AverageBuffers:
         return arrays, metrics
 
 
+class _KeepAverage(FedAvg):
+    """For FedAvgM, which has no _compute_deltat_and_mt hook: sits between FedAvgM and FedAvg in the
+    MRO and keeps FedAvg's plain weighted average of the BatchNorm running statistics, which
+    _AverageBuffers.aggregate_train then puts back after the momentum step.
+
+    flwr's FedAvgM applies server momentum to every array. The BN variances drop sharply in the first
+    rounds (1 -> ~0.3), momentum carries that drop on and pushes low-variance channels below zero, so
+    the global model is evaluated with negative running_var: NaN logits, one predicted class
+    (E8: NaN val/test loss in rounds 2-3 and 7-8 of every FedAvgM run, momentum 0.1 to 0.99)."""
+
+    def aggregate_train(self, server_round, replies):
+        arrays, metrics = super().aggregate_train(server_round, replies)
+        self._averaged_buffers = ({} if arrays is None else
+                                  {key: arrays[key] for key in self.buffer_keys if key in arrays})
+        return arrays, metrics
+
+
+class FedAvgMBN(_AverageBuffers, FedAvgM, _KeepAverage):
+    """FedAvgM with BatchNorm running statistics averaged, not stepped (see _KeepAverage)."""
+
+
 class FedAdamBN(_AverageBuffers, FedAdam):
     """FedAdam with BatchNorm running statistics averaged, not optimised (see _AverageBuffers)."""
 
@@ -83,7 +104,7 @@ class FedYogiBN(_AverageBuffers, FedYogi):
 def build_strategy(cfg: dict, k: int, buffer_keys=(), **callbacks):
     """The aggregation strategy of run config 'strategy' (docs/04_aggregation_strategies.md),
     optionally wrapped in central differential privacy. 'fedbn' aggregates like 'fedavg'.
-    `buffer_keys` are the BatchNorm running statistics, averaged by FedAdam / FedYogi."""
+    `buffer_keys` are the BatchNorm running statistics, averaged by FedAvgM / FedAdam / FedYogi."""
     common = dict(fraction_train=1.0, fraction_evaluate=1.0, min_train_nodes=k,
                   min_evaluate_nodes=k, min_available_nodes=k, **callbacks)
     noise = float(cfg["dp-noise-multiplier"])
@@ -97,7 +118,7 @@ def build_strategy(cfg: dict, k: int, buffer_keys=(), **callbacks):
     elif name == "fedprox":
         strategy = FedProx(proximal_mu=float(cfg["proximal-mu"]), **common)
     elif name == "fedavgm":
-        strategy = FedAvgM(server_momentum=float(cfg["server-momentum"]), **common)
+        strategy = FedAvgMBN(server_momentum=float(cfg["server-momentum"]), buffer_keys=buffer_keys, **common)
     elif name == "fedadam":
         strategy = FedAdamBN(eta=float(cfg["server-lr"]), buffer_keys=buffer_keys, **common)
     elif name == "fedyogi":
