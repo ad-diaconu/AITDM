@@ -1,0 +1,6 @@
+# E8 step 2, FedAvgM after its BatchNorm fix (89cee2c): replaces the two fedavgm lines of e8_strategies.txt
+# (job 336297), whose runs used momentum-stepped BN stats. Momentum re-picked with the pre-registered rules
+# from the re-tune (job 336563, experiments/runs/e8_tune_fedavgm_bnfix.txt): s3 K5 0.9, s2 K3 0.3.
+#   bash Fep/submit.sh -p dgxh100 --array=0-1 fl_array experiments/runs/e8_strategies_fedavgm.txt
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.9" --tag e8
+--split s2 --clients 3 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.3" --tag e8
