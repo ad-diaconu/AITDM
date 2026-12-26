@@ -46,7 +46,7 @@ def test_rescores_a_centralised_run(tmp_path, monkeypatch):
     x[:, :, 1] += 9.81
     x[:20] -= x[:20].mean(axis=1, keepdims=True)  # the first 20 windows lose gravity
     y = np.arange(n) % K
-    np.savez(tmp_path / "windows.npz", x=x, y=y, test0=np.arange(n), val0=np.arange(0))
+    np.savez(tmp_path / "windows.npz", x=x, y=y, user=np.arange(n) // 10, test0=np.arange(n), val0=np.arange(0))
     mean, std = x.reshape(-1, 3).mean(0), x.reshape(-1, 3).std(0)
 
     run = tmp_path / "wisdm" / "fcn" / "fold0" / "seed1"
@@ -69,3 +69,39 @@ def test_rescores_a_centralised_run(tmp_path, monkeypatch):
     assert (seed["windows"], seed["flat_windows"]) == (60, 20)
     assert sum(c["support"] for c in seed["gravity"]["per_class"].values()) == 40
     assert np.isclose(seed["all"]["f1_macro"], metrics(y, pred)["f1_macro"])
+    assert seed["placebo"]["per_class_recall"]["LyingDown"]["mean"] >= 0
+    assert set(m["user_level"]["LyingDown"]) <= {"flat", "gravity", "mixed"}
+
+
+def test_fedbn_scores_the_global_bn_model_when_saved(tmp_path):
+    result = {"split": "s2", "best_round": 2, "global_bn": {"test": {"f1_macro": 0.4}},
+              "history": [{"gtest_f1": 0.1}, {"gtest_f1": 0.2}]}
+    (tmp_path / "final_model.pt").write_bytes(b"")
+    w = fws.weights_of(tmp_path, result)
+    assert w.name == "final_model.pt" and fws.stored_f1(result, "test", w) == (0.2, "history[best_round].gtest_f1")
+    (tmp_path / "final_model_global_bn.pt").write_bytes(b"")
+    w = fws.weights_of(tmp_path, result)
+    assert w.name == "final_model_global_bn.pt" and fws.stored_f1(result, "test", w)[0] == 0.4
+    fedavg = {"split": "s2", "best_round": 1, "history": [{"test_f1": 0.3}]}
+    assert fws.weights_of(tmp_path, fedavg).name == "final_model.pt"
+
+
+def test_placebo_stays_inside_each_fold_and_class():
+    rng = np.random.default_rng(3)
+    fold = np.repeat([0, 1], 30)
+    y = np.tile(np.repeat([3, 5], 15), 2)
+    flat = (fold == 0) & (y == 5)  # all flat windows of class 5 sit in fold 0
+    keep = fws.placebo_masks(fold * K + y, flat, 40, rng)
+    assert (~keep[:, (fold == 0) & (y == 5)]).all()  # fold 0's class 5 is all flat: all removed
+    assert keep[:, ~((fold == 0) & (y == 5))].all()  # nothing removed anywhere else
+
+
+def test_user_level_groups_users_by_flatness():
+    users = {1: {"LyingDown": {"windows": 10, "flat": 10, "recall": 0.0, "fold": 0}},
+             2: {"LyingDown": {"windows": 8, "flat": 0, "recall": 0.5, "fold": 1}},
+             3: {"LyingDown": {"windows": 6, "flat": 0, "recall": 0.3, "fold": 2},
+                 "Sitting": {"windows": 4, "flat": 2, "recall": 1.0, "fold": 2}}}
+    out = fws.user_level(users)
+    assert out["flat"]["users"] == 1 and out["flat"]["mean_recall"] == 0.0
+    assert out["gravity"]["users"] == 2 and np.isclose(out["gravity"]["mean_recall"], 0.4)
+    assert fws.user_level(users, "Sitting")["mixed"]["users"] == 1

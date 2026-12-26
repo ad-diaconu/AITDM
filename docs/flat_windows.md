@@ -124,9 +124,9 @@ method's gain comes from the flat windows is what E16 checks.
 - **E16 (re-score saved models).** Use `flat_mask` on the raw test windows: the partitions keep `x` un-normalised
   (`split_data.py`), so it works on `test.npz` directly. Pool the test windows over the five folds rather than
   reporting per fold. Report per-class F1 on flat and on gravity windows, and keep Walking, Jogging and Stairs flat
-  windows separate from the static ones. The placebo removes, per class, as many windows as it has flat ones,
-  drawn at random from all windows of that class (not only gravity ones: in fold 0, 739 of the 752 LyingDown
-  test windows are flat). The script is
+  windows separate from the static ones. The placebo removes, within every (fold, class), as many windows as are
+  flat, drawn at random from all its windows (not only gravity ones: in fold 0, 739 of the 752 LyingDown test
+  windows are flat; and not across folds, which would compare different models). The script is
   [`explainability/flat_window_scores.py`](../explainability/flat_window_scores.py) (B7).
 - **E17 (probe).** The observed flat windows look like the synthetic input: static windows have a median
   within-window std of 0.003–0.06 m/s² around 0, and dynamic ones keep their motion without the offset. Caveat: for
