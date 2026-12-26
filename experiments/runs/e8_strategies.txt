@@ -9,6 +9,7 @@
 --split s3 --clients 5 --model fcn --strategy fedavg --rounds 80 --tag e8
 --split s3 --clients 5 --model fcn --strategy fedbn --rounds 80 --tag e8
 --split s3 --clients 5 --model fcn --strategy fedprox --rounds 80 --config "proximal-mu=0.1" --tag e8
+# SUPERSEDED (BN bug, fix 89cee2c; see e8_strategies_fedavgm.txt). Kept so the array indices of job 336297 stay valid:
 --split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.95" --tag e8
 --split s3 --clients 5 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.1" --tag e8
 --split s3 --clients 5 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.1" --tag e8
@@ -17,6 +18,7 @@
 --split s2 --clients 3 --model fcn --strategy fedavg --rounds 80 --tag e8
 --split s2 --clients 3 --model fcn --strategy fedbn --rounds 80 --tag e8
 --split s2 --clients 3 --model fcn --strategy fedprox --rounds 80 --config "proximal-mu=0.001" --tag e8
+# SUPERSEDED (BN bug, fix 89cee2c; see e8_strategies_fedavgm.txt). Kept so the array indices of job 336297 stay valid:
 --split s2 --clients 3 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.6" --tag e8
 --split s2 --clients 3 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.3" --tag e8
 --split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.03" --tag e8
