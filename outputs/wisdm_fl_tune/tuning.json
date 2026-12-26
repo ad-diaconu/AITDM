@@ -130,8 +130,8 @@
    "key": "server-momentum",
    "grid": {
     "0.1": {
-     "val_f1_mean": 0.5303067637450963,
-     "val_f1_std": 0.003649475290010002,
+     "val_f1_mean": 0.531914033627055,
+     "val_f1_std": 0.008097711056625146,
      "seeds": [
       1,
       2,
@@ -139,15 +139,15 @@
      ],
      "best_rounds": [
       15,
-      38,
-      13
+      35,
+      22
      ],
      "best_round_late": 0,
      "nan_rounds": 0
     },
     "0.3": {
-     "val_f1_mean": 0.5351735131912004,
-     "val_f1_std": 0.022829901913187484,
+     "val_f1_mean": 0.5324965055272686,
+     "val_f1_std": 0.018991568952430742,
      "seeds": [
       1,
       2,
@@ -155,46 +155,46 @@
      ],
      "best_rounds": [
       15,
-      17,
-      16
+      9,
+      11
      ],
      "best_round_late": 0,
      "nan_rounds": 0
     },
     "0.6": {
-     "val_f1_mean": 0.5367912657490274,
-     "val_f1_std": 0.023462988818154677,
+     "val_f1_mean": 0.5271220750919997,
+     "val_f1_std": 0.003807402701332578,
      "seeds": [
       1,
       2,
       3
      ],
      "best_rounds": [
-      20,
-      10,
+      15,
+      8,
       11
      ],
      "best_round_late": 0,
      "nan_rounds": 0
     },
     "0.9": {
-     "val_f1_mean": 0.516963646605966,
-     "val_f1_std": 0.03635387363924645,
+     "val_f1_mean": 0.5107967438698673,
+     "val_f1_std": 0.02851619138551655,
      "seeds": [
       1,
       2,
       3
      ],
      "best_rounds": [
-      12,
-      17,
-      16
+      29,
+      13,
+      8
      ],
      "best_round_late": 0,
      "nan_rounds": 0
     }
    },
-   "chosen": 0.6,
+   "chosen": 0.3,
    "at_grid_edge": false,
    "budget_limited": false,
    "nan_values": []
@@ -509,103 +509,103 @@
    "key": "server-momentum",
    "grid": {
     "0.1": {
-     "val_f1_mean": 0.4734718301091074,
-     "val_f1_std": 0.006618283217980902,
+     "val_f1_mean": 0.47522040523107867,
+     "val_f1_std": 0.006248123043361585,
      "seeds": [
       1,
       2,
       3
      ],
      "best_rounds": [
-      39,
-      27,
-      15
+      32,
+      9,
+      24
      ],
      "best_round_late": 0,
      "nan_rounds": 0
     },
     "0.3": {
-     "val_f1_mean": 0.4711983286345994,
-     "val_f1_std": 0.010187663783684303,
+     "val_f1_mean": 0.47641544006050457,
+     "val_f1_std": 0.014719437254418695,
      "seeds": [
       1,
       2,
       3
      ],
      "best_rounds": [
-      27,
-      8,
-      20
+      51,
+      19,
+      13
      ],
      "best_round_late": 0,
      "nan_rounds": 0
     },
     "0.6": {
-     "val_f1_mean": 0.4837091938550275,
-     "val_f1_std": 0.005926137844705746,
+     "val_f1_mean": 0.4852162433863525,
+     "val_f1_std": 0.008995244899661591,
      "seeds": [
       1,
       2,
       3
      ],
      "best_rounds": [
-      25,
-      15,
+      26,
+      29,
       13
      ],
      "best_round_late": 0,
      "nan_rounds": 0
     },
     "0.9": {
-     "val_f1_mean": 0.4905263261473289,
-     "val_f1_std": 0.01415605986303955,
+     "val_f1_mean": 0.5029923197052157,
+     "val_f1_std": 0.025651819095904582,
      "seeds": [
       1,
       2,
       3
      ],
      "best_rounds": [
-      13,
-      25,
-      27
+      21,
+      11,
+      21
      ],
      "best_round_late": 0,
      "nan_rounds": 0
     },
     "0.95": {
-     "val_f1_mean": 0.5155530868959793,
-     "val_f1_std": 0.01551499697353663,
+     "val_f1_mean": 0.4884643142532177,
+     "val_f1_std": 0.013484950546938533,
      "seeds": [
       1,
       2,
       3
      ],
      "best_rounds": [
-      13,
-      25,
-      28
+      14,
+      21,
+      11
      ],
      "best_round_late": 0,
      "nan_rounds": 0
     },
     "0.99": {
-     "val_f1_mean": 0.4921809899745399,
-     "val_f1_std": 0.014528773822208702,
+     "val_f1_mean": 0.50253828806959,
+     "val_f1_std": 0.025330708067970567,
      "seeds": [
       1,
       2,
       3
      ],
      "best_rounds": [
-      22,
-      16,
-      11
+      15,
+      17,
+      21
      ],
      "best_round_late": 0,
      "nan_rounds": 0
     }
    },
-   "chosen": 0.95,
+   "chosen": 0.9,
    "at_grid_edge": false,
    "budget_limited": false,
    "nan_values": []
