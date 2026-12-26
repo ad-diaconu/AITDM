@@ -142,6 +142,18 @@ def _normalisation(partitions_dir: str) -> tuple[np.ndarray, np.ndarray]:
     return np.array(meta["mean"], np.float32), np.array(meta["std"], np.float32)
 
 
+FLAT_THRESHOLD = 1.0  # m/s^2: the E15 rule (docs/flat_windows.md on the E15 branch, PR #36)
+
+
+def nonflat(x: np.ndarray, partitions_dir: str) -> np.ndarray:
+    """True for windows WITH gravity: norm of the raw window mean >= FLAT_THRESHOLD. `x` is normalised
+    (normalise()); the mean over time of the raw window is mean(x) * std + mean. E15 found 5,671
+    "flat" windows (gravity-free whole sessions), mostly LyingDown / Sitting / Standing."""
+    mean, std = _normalisation(str(partitions_dir))
+    raw_mean = x.mean(axis=-2, dtype=np.float64) * std + mean
+    return np.linalg.norm(raw_mean, axis=-1) >= FLAT_THRESHOLD
+
+
 def normalise(x: np.ndarray, partitions_dir: str) -> np.ndarray:
     """z-score raw m/s^2 windows with the fold's pooled training mean / std (meta.json)."""
     mean, std = _normalisation(str(partitions_dir))
@@ -249,11 +261,15 @@ def predict(model, x: np.ndarray, device=None, batch: int = 2048) -> tuple[np.nd
 
 
 @torch.no_grad()
-def evaluate(model, x, y, users, device) -> dict:
-    """Confusion counts, loss sum and per-user counts: everything sums across clients."""
+def evaluate(model, x, y, users, device, keep: np.ndarray | None = None) -> dict:
+    """Confusion counts, loss sum and per-user counts: everything sums across clients.
+    With a boolean `keep` (e.g. nonflat()), also "cm_nonflat": the confusion counts of those windows."""
     k = len(CLASSES)
     if len(y) == 0:
-        return {"cm": [0] * k * k, "loss_sum": 0.0, "n": 0, "users": [], "user_correct": [], "user_total": []}
+        out = {"cm": [0] * k * k, "loss_sum": 0.0, "n": 0, "users": [], "user_correct": [], "user_total": []}
+        if keep is not None:
+            out["cm_nonflat"] = [0] * k * k
+        return out
     model.to(device).eval()
     crit = nn.CrossEntropyLoss(reduction="sum")
     loss_sum, preds = 0.0, []
@@ -267,8 +283,11 @@ def evaluate(model, x, y, users, device) -> dict:
     uniq = np.unique(users)
     correct = [int((pred[users == u] == y[users == u]).sum()) for u in uniq]
     total = [int((users == u).sum()) for u in uniq]
-    return {"cm": cm.reshape(-1).tolist(), "loss_sum": float(loss_sum), "n": int(len(y)),
-            "users": uniq.tolist(), "user_correct": correct, "user_total": total}
+    out = {"cm": cm.reshape(-1).tolist(), "loss_sum": float(loss_sum), "n": int(len(y)),
+           "users": uniq.tolist(), "user_correct": correct, "user_total": total}
+    if keep is not None:
+        out["cm_nonflat"] = confusion(y[keep], pred[keep]).reshape(-1).tolist()
+    return out
 
 
 def confusion(y: np.ndarray, pred: np.ndarray, k: int = len(CLASSES)) -> np.ndarray:

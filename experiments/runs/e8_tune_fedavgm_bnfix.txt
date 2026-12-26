@@ -1,0 +1,17 @@
+# E8 step 1c: re-tune FedAvgM after its BatchNorm fix (fix(fedavgm), server_app.py FedAvgMBN / _KeepAverage).
+# flwr's FedAvgM stepped the BN running stats with server momentum: negative running_var, NaN evaluation in
+# rounds 2-3 and 7-8 of every FedAvgM run (tuning jobs 336024 / 336124 / 336230 and step 2 job 336297).
+# Same grid as before (incl. the edge-rule points), R = 80, fold 0, seeds 1-3; same pre-registered rules.
+#   bash Fep/submit.sh -p dgxh100 --array=0-9%2 fl_tune experiments/runs/e8_tune_fedavgm_bnfix.txt
+# --- s3, K = 5
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.1" --tag m0.1
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.3" --tag m0.3
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.6" --tag m0.6
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.9" --tag m0.9
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.95" --tag m0.95
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.99" --tag m0.99
+# --- s2, K = 3
+--split s2 --clients 3 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.1" --tag m0.1
+--split s2 --clients 3 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.3" --tag m0.3
+--split s2 --clients 3 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.6" --tag m0.6
+--split s2 --clients 3 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.9" --tag m0.9

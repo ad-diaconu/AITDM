@@ -1,0 +1,49 @@
+# E8 step 1: tune each non-IID strategy's hyperparameter on fold 0's VALIDATION users (BACKLOG.md E8, RQ5).
+# One line = one fl_tune task = fold 0 x seeds 1, 2, 3 (outputs/wisdm_fl_tune/), R = 80 for every line:
+#   bash Fep/submit.sh --array=0-37%2 fl_tune experiments/runs/e8_tune.txt
+# Then: python experiments/summarize_tuning.py  -> the value per (split, strategy), copied into e8_strategies.txt.
+# Grids: FedProx mu 0.001-1; FedAvgM momentum 0.1-0.9 (flwr fixes its server lr at 1.0; momentum 0 is FedAvg,
+# the line without a tag); FedAdam / FedYogi server-lr 0.001-0.1 (flwr: each coordinate moves by at most ~eta per
+# round, BN statistics included). A best value at a grid edge -> add the next point on that side, until it is
+# inside (bounds: mu <= 10, server-lr <= 0.3; momentum's lower edge is FedAvg). The R = 40 choice can be
+# recomputed from `history`.
+# --- s3, K = 5
+--split s3 --clients 5 --model fcn --strategy fedavg --rounds 80
+--split s3 --clients 5 --model fcn --strategy fedprox --rounds 80 --config "proximal-mu=0.001" --tag mu0.001
+--split s3 --clients 5 --model fcn --strategy fedprox --rounds 80 --config "proximal-mu=0.01" --tag mu0.01
+--split s3 --clients 5 --model fcn --strategy fedprox --rounds 80 --config "proximal-mu=0.1" --tag mu0.1
+--split s3 --clients 5 --model fcn --strategy fedprox --rounds 80 --config "proximal-mu=1.0" --tag mu1.0
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.1" --tag m0.1
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.3" --tag m0.3
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.6" --tag m0.6
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.9" --tag m0.9
+--split s3 --clients 5 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.001" --tag lr0.001
+--split s3 --clients 5 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.003" --tag lr0.003
+--split s3 --clients 5 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.01" --tag lr0.01
+--split s3 --clients 5 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.03" --tag lr0.03
+--split s3 --clients 5 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.1" --tag lr0.1
+--split s3 --clients 5 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.001" --tag lr0.001
+--split s3 --clients 5 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.003" --tag lr0.003
+--split s3 --clients 5 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.01" --tag lr0.01
+--split s3 --clients 5 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.03" --tag lr0.03
+--split s3 --clients 5 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.1" --tag lr0.1
+# --- s2, K = 3
+--split s2 --clients 3 --model fcn --strategy fedavg --rounds 80
+--split s2 --clients 3 --model fcn --strategy fedprox --rounds 80 --config "proximal-mu=0.001" --tag mu0.001
+--split s2 --clients 3 --model fcn --strategy fedprox --rounds 80 --config "proximal-mu=0.01" --tag mu0.01
+--split s2 --clients 3 --model fcn --strategy fedprox --rounds 80 --config "proximal-mu=0.1" --tag mu0.1
+--split s2 --clients 3 --model fcn --strategy fedprox --rounds 80 --config "proximal-mu=1.0" --tag mu1.0
+--split s2 --clients 3 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.1" --tag m0.1
+--split s2 --clients 3 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.3" --tag m0.3
+--split s2 --clients 3 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.6" --tag m0.6
+--split s2 --clients 3 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.9" --tag m0.9
+--split s2 --clients 3 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.001" --tag lr0.001
+--split s2 --clients 3 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.003" --tag lr0.003
+--split s2 --clients 3 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.01" --tag lr0.01
+--split s2 --clients 3 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.03" --tag lr0.03
+--split s2 --clients 3 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.1" --tag lr0.1
+--split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.001" --tag lr0.001
+--split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.003" --tag lr0.003
+--split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.01" --tag lr0.01
+--split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.03" --tag lr0.03
+--split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.1" --tag lr0.1

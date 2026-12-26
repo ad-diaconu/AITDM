@@ -1,0 +1,37 @@
+# E8 step 1b: re-tune FedAdam / FedYogi after the BatchNorm fix (fix(fedadam), server_app.py _AverageBuffers):
+# the runs in e8_tune.txt kept the BN running stats near their initial values. Same grid, R = 80, fold 0.
+# Plus FedAvgM momentum 0.95 on S3 K = 5: 0.9 was the best at the grid's top edge (pre-registered edge rule).
+# FedAvgM BN stats checked (2026-12-23): stored running_var matches the stats recomputed on the training
+# data (m0.9: 39/72 vs 39/62; FedAvg 4.8/5.5 vs 4.5/3.9), so momentum does not distort them: no FedAvgM fix.
+# lr 0.3 added (plan review) so the edge rule cannot force a third job.
+#   bash Fep/submit.sh --array=0-24%2 fl_tune experiments/runs/e8_tune_bnfix.txt
+# --- s3, K = 5
+--split s3 --clients 5 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.001" --tag lr0.001
+--split s3 --clients 5 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.003" --tag lr0.003
+--split s3 --clients 5 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.01" --tag lr0.01
+--split s3 --clients 5 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.03" --tag lr0.03
+--split s3 --clients 5 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.1" --tag lr0.1
+--split s3 --clients 5 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.3" --tag lr0.3
+--split s3 --clients 5 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.001" --tag lr0.001
+--split s3 --clients 5 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.003" --tag lr0.003
+--split s3 --clients 5 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.01" --tag lr0.01
+--split s3 --clients 5 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.03" --tag lr0.03
+--split s3 --clients 5 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.1" --tag lr0.1
+--split s3 --clients 5 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.3" --tag lr0.3
+# --- s2, K = 3
+--split s2 --clients 3 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.001" --tag lr0.001
+--split s2 --clients 3 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.003" --tag lr0.003
+--split s2 --clients 3 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.01" --tag lr0.01
+--split s2 --clients 3 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.03" --tag lr0.03
+--split s2 --clients 3 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.1" --tag lr0.1
+--split s2 --clients 3 --model fcn --strategy fedadam --rounds 80 --config "server-lr=0.3" --tag lr0.3
+--split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.001" --tag lr0.001
+--split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.003" --tag lr0.003
+--split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.01" --tag lr0.01
+--split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.03" --tag lr0.03
+--split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.1" --tag lr0.1
+--split s2 --clients 3 --model fcn --strategy fedyogi --rounds 80 --config "server-lr=0.3" --tag lr0.3
+# --- edge rule
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.95" --tag m0.95
+# edge rule, second step (job 336124: m0.95 = 0.516 still at the top edge). Submitted alone: --array=25
+--split s3 --clients 5 --model fcn --strategy fedavgm --rounds 80 --config "server-momentum=0.99" --tag m0.99
