@@ -313,6 +313,8 @@ def main(grid: Grid, context: Context) -> None:
     save_dir = Path(str(cfg["save-dir"]))
     save_dir.mkdir(parents=True, exist_ok=True)
     torch.save(stash[best], save_dir / "final_model.pt")
+    if local_bn:  # the averaged-BN model at its own best round: the one result["global_bn"] reports
+        torch.save(stash[g_best], save_dir / "final_model_global_bn.pt")
     tmp = save_dir / "results.json.tmp"
     tmp.write_text(json.dumps(result))
     tmp.replace(save_dir / "results.json")
