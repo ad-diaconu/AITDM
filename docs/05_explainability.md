@@ -60,11 +60,16 @@ python explainability/flat_window_scores.py outputs/wisdm/fcn outputs/wisdm_fl/s
     outputs/wisdm_fl/s2_K5/fcn-fedbn --out outputs/flat_windows/stage1_s2_K5.json
 ```
 
-Per method and seed it gives macro-F1 and per-class F1 on all windows, on the gravity windows only, and on the flat
-windows only, plus a **placebo**: per class, as many windows as are flat are removed at random from all of the
-class's windows (`--draws` times). A gravity-only score outside the placebo's range means the flat windows are
-harder than other windows of their class, not merely that fewer windows are left. Every run is first checked: its
-re-scored macro-F1 on all windows must match its own `results.json` (within 1e-3), or nothing is written.
-For FedBN, the saved weights are the averaged-BatchNorm model at the personalised best round, so they reproduce
-that round's `gtest_f1`, not `global_bn.test`. It defaults to `--data test`, because E16 measures models that were
+Per method and seed it gives macro-F1 and per-class F1, recall and precision on all windows, on the gravity windows
+only, and on the flat windows only, plus a **placebo**: within every (fold, class), as many windows as are flat are
+removed at random from all its windows (`--draws` times; one random stream per method and seed). A gravity-only
+score outside the placebo's range means the flat windows are harder than other windows of their class scored by the
+same model, not merely that fewer windows are left. Flatness is a property of users, so the per-user recall
+(`per_user`, `user_level`) is the check that an effect is not one user. Every run is first checked: its re-scored
+macro-F1 on all windows (and, for federated runs since E8, without flat windows) must match its own `results.json`
+within 1e-3, or nothing is written; `--expect-runs` also fails on missing runs. Score on the same kind of device the
+runs were trained on.
+For FedBN, runs since E16 also save `final_model_global_bn.pt` (the averaged-BatchNorm model at its own best
+round, the one `global_bn.test` reports), which is scored when present; older runs only have the averaged-BN model at
+the personalised best round, which reproduces that round's `gtest_f1`. It defaults to `--data test`, because E16 measures models that were
 already chosen.

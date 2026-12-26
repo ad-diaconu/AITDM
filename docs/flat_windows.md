@@ -124,9 +124,9 @@ method's gain comes from the flat windows is what E16 checks.
 - **E16 (re-score saved models).** Use `flat_mask` on the raw test windows: the partitions keep `x` un-normalised
   (`split_data.py`), so it works on `test.npz` directly. Pool the test windows over the five folds rather than
   reporting per fold. Report per-class F1 on flat and on gravity windows, and keep Walking, Jogging and Stairs flat
-  windows separate from the static ones. The placebo removes, per class, as many windows as it has flat ones,
-  drawn at random from all windows of that class (not only gravity ones: in fold 0, 739 of the 752 LyingDown
-  test windows are flat). The script is
+  windows separate from the static ones. The placebo removes, within every (fold, class), as many windows as are
+  flat, drawn at random from all its windows (not only gravity ones: in fold 0, 739 of the 752 LyingDown test
+  windows are flat; and not across folds, which would compare different models). The script is
   [`explainability/flat_window_scores.py`](../explainability/flat_window_scores.py) (B7).
 - **E17 (probe).** The observed flat windows look like the synthetic input: static windows have a median
   within-window std of 0.003–0.06 m/s² around 0, and dynamic ones keep their motion without the offset. Caveat: for
@@ -140,6 +140,43 @@ method's gain comes from the flat windows is what E16 checks.
   along with the training data.
 - **B7 (tooling).** Computing the mask on the fly from raw `x` with `flat_mask` is enough. Storing a flag in
   `windows.npz` would change the data file and its cluster copy without adding information.
+
+## E16: LyingDown with and without flat windows
+
+The Stage 1 weights were not kept, so the centralised FCN and S2 K = 5 FedAvg / FedBN were retrained with the
+Stage 1 settings ([`outputs/wisdm_e16`](../outputs/wisdm_e16), [`outputs/wisdm_fl_e16`](../outputs/wisdm_fl_e16);
+centralised and personalised FedBN reproduce Stage 1 within ±0.01, FedAvg and global BN +0.009, n.s.,
+[`reproduction.json`](../outputs/wisdm_fl_e16/reproduction.json)). They were re-scored with
+[`flat_window_scores.py`](../explainability/flat_window_scores.py) on the pooled test users
+([`outputs/flat_windows/e16_s2_K5.json`](../outputs/flat_windows/e16_s2_K5.json)). The decision rule was fixed
+before the re-scoring: LyingDown recall without flat windows must exceed the 97.5th percentile of a fold-stratified
+placebo in all 3 seeds and flat-LyingDown users must score below gravity-LyingDown users ("effect"); with a recall
+of at least 0.5 the effect is "confirmed", below it "partly", without it "refuted".
+
+| model | LyingDown recall: all windows | gravity only (seeds 1 / 2 / 3) | placebo | users: flat vs gravity | rule |
+|---|---|---|---|---|---|
+| centralised FCN | 0.058 | 0.141 (0.134 / 0.090 / 0.200) | 0.118 | 0.00 vs 0.24 | partly |
+| FedAvg | 0.049 | 0.112 (0.089 / 0.109 / 0.137) | 0.097 | 0.04 vs 0.23 | refuted |
+| FedBN, global BN | 0.048 | 0.111 (0.113 / 0.118 / 0.101) | 0.097 | 0.04 vs 0.24 | refuted |
+
+- **Flat windows are not the main reason LyingDown fails (RQ8: no).** Without them LyingDown recall stays at most
+  0.200 in any seed, and 68–86 % of the LyingDown windows *with* gravity are predicted as Sitting.
+- **Most of the rise is which users are left.** About three quarters of the step from all windows to gravity
+  windows (centralised 0.060 of 0.083, FedAvg 0.048 of 0.063, FedBN 0.049 of 0.063) is fold 0's user 1603, whom every
+  model misses; the within-fold comparison rests on 93 flat LyingDown windows of 7 users in folds 1–4.
+- **Flat LyingDown is almost never recognised,** but neither is the typical gravity user: the user means
+  (0.00–0.04 vs 0.23–0.24) hide a median gravity user of 0.00–0.04. Users 602, 726 and 1775 hold 43 % of the gravity
+  LyingDown windows and score 0–0.10.
+- **Flat static windows are mapped as one block.** In every centralised run they go to Sitting (98–100 %); in 7 of
+  30 federated runs the selected model sends all of them to Walking (5 fold-1 runs) or to LyingDown (both fold-4
+  seed-3 runs, which cause the two refutations). Validation macro-F1 does not penalise this, because folds 1–4
+  validate on user 1603's flat windows. Flat Standing is never recognised (F1 without flat windows 0.79–0.80 vs 0.72
+  for the placebo).
+- Limits: the placebo treats windows as independent, so its band is too narrow; the conclusions are about the
+  retrained models; personalised FedBN cannot be re-scored (its local BatchNorm is not saved).
+
+For E18 this leaves the selection confound, not LyingDown, as the reason to retrain: the selected round decides
+where flat input goes.
 
 The cut was chosen from the histogram alone, before any model was re-scored. Do not change it after looking at model
 results.
