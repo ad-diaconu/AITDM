@@ -12,6 +12,13 @@ Fixes #
 <!-- Headline test macro-F1 as mean ± std over 5 folds x 3 seeds, paired difference to the reference
      (centralised / <model>-fedavg[-tag]) with wins/15 and Holm p, worst client if relevant; or "n/a". -->
 
+## Data
+
+<!-- Which data the runs used and how to rebuild it: windows.npz (sha256, or "unchanged from main"), the
+     split_data.py / prepare_wisdm.py command and seed for any partitions built, and where (laptop / fep job ID).
+     Compare rebuilt data by the raw file's sha256 and the values in meta.json: .npz bytes differ between
+     machines (zlib), the arrays do not. "n/a" if no data was read or built. -->
+
 ## Reproduce
 
 <!-- Run list (experiments/runs/<list>.txt) or command, the fep job ID(s), and the commit the runs used (COMMIT). -->
