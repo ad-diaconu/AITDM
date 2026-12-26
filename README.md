@@ -68,7 +68,7 @@ AITDM/
 │   ├── templates/               <- HTML report templates
 │   └── reproduce.sh             <- re-creates everything (data | central | fl | summary)
 ├── fl_app/                      <- the Flower app (ServerApp, ClientApp, task.py: models / data / training)
-├── explainability/              <- error_analysis.py, feature_importance.py
+├── explainability/              <- error_analysis.py, feature_importance.py, flat_window_scores.py
 ├── scripts/                     <- environment setup + Flower launch scripts used by the fep jobs
 ├── tests/                       <- unit tests, synthetic WISDM data, end-to-end smoke test (CI)
 ├── docs/                        <- experiment protocols and guides

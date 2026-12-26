@@ -1,6 +1,6 @@
 # 5. Explainability: where and why does a model fail?
 
-Two scripts in [`explainability/`](../explainability/), adapted from the course tutorial's error analysis and
+Three scripts in [`explainability/`](../explainability/), adapted from the course tutorial's error analysis and
 permutation importance to our (N, 200, 3) accelerometer windows (10 s at 20 Hz, x / y / z axes). The
 tutorial's Grad-CAM is for images and is not part of this repo.
 
@@ -47,3 +47,24 @@ Standing / LyingDown); time segments should matter about equally for the FCN (gl
 time), while the LSTM (classifies from its last time step) may lean on the end of the window.
 The **untrained** model must give importances close to 0: if not, the differences you see are noise.
 Compare clients (`--data client_<i>`), centralised vs. federated models, and FedBN vs. FedAvg.
+
+## Windows without gravity (B7, for E16)
+
+About a fifth of the windows were recorded without gravity ([`flat_windows.md`](flat_windows.md), E15).
+[`flat_window_scores.py`](../explainability/flat_window_scores.py) re-scores saved models on those windows and on
+the rest. It takes method folders (with `fold<k>/seed<s>/` runs inside) or single runs, pools each seed's folds, and
+writes one JSON:
+
+```bash
+python explainability/flat_window_scores.py outputs/wisdm/fcn outputs/wisdm_fl/s2_K5/fcn-fedavg \
+    outputs/wisdm_fl/s2_K5/fcn-fedbn --out outputs/flat_windows/stage1_s2_K5.json
+```
+
+Per method and seed it gives macro-F1 and per-class F1 on all windows, on the gravity windows only, and on the flat
+windows only, plus a **placebo**: per class, as many windows as are flat are removed at random from all of the
+class's windows (`--draws` times). A gravity-only score outside the placebo's range means the flat windows are
+harder than other windows of their class, not merely that fewer windows are left. Every run is first checked: its
+re-scored macro-F1 on all windows must match its own `results.json` (within 1e-3), or nothing is written.
+For FedBN, the saved weights are the averaged-BatchNorm model at the personalised best round, so they reproduce
+that round's `gtest_f1`, not `global_bn.test`. It defaults to `--data test`, because E16 measures models that were
+already chosen.
