@@ -3,6 +3,7 @@
     python experiments/compare_reruns.py --out outputs/wisdm_fl_e16/reproduction.json \
         --pair "centralised FCN" outputs/wisdm_e16/fcn outputs/wisdm/fcn \
         --pair "S2 K5 FedAvg" outputs/wisdm_fl_e16/s2_K5/fcn-fedavg-e16 outputs/wisdm_fl/s2_K5/fcn-fedavg \
+        --pair "S2 K5 FedBN personalised" outputs/wisdm_fl_e16/s2_K5/fcn-fedbn-e16 outputs/wisdm_fl/s2_K5/fcn-fedbn \
         --pair "S2 K5 FedBN global BN" outputs/wisdm_fl_e16/s2_K5/fcn-fedbn-e16 outputs/wisdm_fl/s2_K5/fcn-fedbn global_bn
 
 Each --pair is NAME NEW OLD [SUB] (SUB = global_bn for FedBN's global-BN numbers). For test and validation macro-F1:
