@@ -75,6 +75,13 @@ clients. `--config "server-momentum=0.9"`.
 Adam (Yogi) on the server, with learning rate `server-lr` (default 0.01). Often helps on heterogeneous
 data but adds a hyperparameter: tune it on the validation users, never on the test users.
 
+**BatchNorm statistics with a server optimiser.** Flower's FedAvgM, FedAdam and FedYogi apply their step to every
+array they receive, BatchNorm running means and variances included. FedAdam / FedYogi then keep the statistics
+near their initial 0 / 1, and FedAvgM's momentum drives some variances below zero (NaN evaluation). Here
+(`FedAvgMBN`, `FedAdamBN`, `FedYogiBN` in [`server_app.py`](../fl_app/aitdm_fl/server_app.py)) the optimiser
+steps only the trained weights; the running statistics take the plain weighted average, as in FedAvg. Results
+of these three strategies made before that fix (E8 tuning, December 2026) are not comparable.
+
 ## 3. Robust (Byzantine-tolerant) aggregation
 
 The mean has a breakdown point of 0: one extreme value can move it anywhere.
@@ -155,7 +162,7 @@ every client, e.g. [Opacus](https://opacus.ai/)) for user-level privacy.
 | Situation | Try first |
 |---|---|
 | IID or mildly non-IID, honest clients | `fedavg` |
-| Strong label skew (S2, S3) | `fedprox`, `fedavgm`, `fedadam` (tune them) |
+| Strong label skew (S2, S3) | `fedbn`; `fedprox`, `fedavgm`, `fedadam`, `fedyogi` did not beat FedAvg in E8 (S2 K = 3, S3 K = 5) |
 | Feature shift (different phones / people) | `fedbn`, `--local-bn` |
 | Suspected faulty or malicious clients, noisy labels | `fedtrimmedavg`, `fedmedian`, `krum` |
 | Small or unusual clients are neglected | `qfedavg`, `loss-weighting='balanced'` |
